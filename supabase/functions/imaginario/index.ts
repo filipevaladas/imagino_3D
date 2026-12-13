@@ -14,7 +14,11 @@ const CORS = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
-const anthropic = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY") });
+// limpa espaços, aspas "curvas" e caracteres invisíveis que às vezes vêm agarrados ao copiar a chave
+const limpa = (v?: string) => (v || "").replace(/[^\x21-\x7E]/g, "").replace(/^["']+|["']+$/g, "");
+const ANTHROPIC_KEY = limpa(Deno.env.get("ANTHROPIC_API_KEY"));
+const FIRECRAWL_KEY = limpa(Deno.env.get("FIRECRAWL_API_KEY"));
+const anthropic = new Anthropic({ apiKey: ANTHROPIC_KEY });
 const EFFORT = new Set(["low", "medium", "high"]);
 
 Deno.serve(async (req) => {
@@ -25,7 +29,7 @@ Deno.serve(async (req) => {
 
   try {
     if (body.tipo === "claude") {
-      if (!Deno.env.get("ANTHROPIC_API_KEY")) return json({ erro: "Falta a chave ANTHROPIC_API_KEY nos segredos do Supabase.", code: "tools_unavailable" }, 503);
+      if (!ANTHROPIC_KEY) return json({ erro: "Falta a chave ANTHROPIC_API_KEY nos segredos do Supabase.", code: "tools_unavailable" }, 503);
       const tools = Array.isArray(body.tools) && body.tools.length ? body.tools : undefined;
       const msg = await anthropic.beta.messages.create({
         model: "claude-opus-5-5",
@@ -42,7 +46,7 @@ Deno.serve(async (req) => {
     }
 
     if (body.tipo === "firecrawl") {
-      const key = Deno.env.get("FIRECRAWL_API_KEY");
+      const key = FIRECRAWL_KEY;
       if (!key) return json({ erro: "Falta a chave FIRECRAWL_API_KEY nos segredos do Supabase.", code: "server_not_connected" }, 503);
       const { objective: _o, ...args } = body.args || {};
       const r = await fetch("https://api.firecrawl.dev/v2/scrape", {
