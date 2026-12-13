@@ -831,11 +831,11 @@ body[data-view=orcamento] #agent-fab{bottom:calc(158px + env(safe-area-inset-bot
 :root:root #agent-fab{padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;line-height:0}
 #agent-fab svg.imag{flex:none;margin:0;display:block}
 /* clientes: lista compacta */
-.vl.cl{gap:6px}
-.vl.cl .vrow{padding:8px 12px;gap:10px;border-radius:16px;align-items:center}
+.vl.clv{gap:6px}
+.vl.clv .vrow{padding:8px 12px;gap:10px;border-radius:16px;align-items:center}
 .avt{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;}
-.vl.cl .vmain b{font-size:14px}
-.vl.cl .vmain small{font-size:12px}
+.vl.clv .vmain b{font-size:14px}
+.vl.clv .vmain small{font-size:12px}
 .cst{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
 .cst strong{font-size:14px}
 .cst small{font-size:12px;color:var(--ink-3)}
@@ -1527,6 +1527,18 @@ html,:root:root:root:root:root:root:root:root:root:root body{color:var(--ink);fo
 :root:root:root:root:root:root:root:root:root:root:root:root .grid>.wd.t-kpi .v{font-size:26px;line-height:1.1;margin-top:auto}
 :root:root:root:root:root:root:root:root:root:root:root:root .grid>.wd.t-kpi .s{font-size:12px;line-height:1.3}
 }
+/* ===== filtros segmentados no telemóvel: texto numa linha, botões iguais, quebra por linhas ===== */
+@media (max-width:860px){
+:root:root:root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:20px;overflow:visible}
+:root:root:root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg button{flex:1 1 auto;min-width:0;min-height:40px;padding:0 12px;font-size:13px;line-height:1.2;letter-spacing:0;white-space:nowrap;text-align:center;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+}
+
+@media (max-width:860px){
+:root:root:root:root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg:has(button:nth-child(5)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+:root:root:root:root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg:has(button:nth-child(5)) button{grid-column:span 2}
+:root:root:root:root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg:has(button:nth-child(5)) button:nth-child(n+4){grid-column:span 3}
+:root:root:root:root:root:root:root:root:root:root:root:root:root .tools input[type=search]{width:100%;max-width:none;box-sizing:border-box;flex:1 1 100%}
+}
 /* ===== Motion: contido e rápido (frequência decide; 120–240ms; só transform/opacity/filter) ===== */
 :root{--m-out:cubic-bezier(.22,1,.36,1);--m-in:cubic-bezier(.4,0,1,1);--m-fast:120ms;--m-base:180ms;--m-slow:240ms}
 @keyframes mvfade{from{opacity:0}}
@@ -2167,7 +2179,9 @@ VIEWS.vendas=function(){
   const all=vGroups();
   const porEntregar=all.filter(x=>x.prod!=='Entregue').length;
   let rows=all.filter(x=>(!f.pagamento||x.pag===f.pagamento)&&(!f.producao||x.prod===f.producao)&&(!q||norm(x.items.map(s=>[s.produto,s.cliente].join(' ')).join(' ')).includes(q)));
-  rows=rows.slice().sort((x,y)=>String(y.data||'').localeCompare(String(x.data||''))||String(y.key).localeCompare(String(x.key)));
+  const ord=f.ordem||'recente';
+  rows=rows.slice().sort(ord==='nome'?((x,y)=>String(x.cliente||'').localeCompare(String(y.cliente||''),'pt',{sensitivity:'base'})||String(x.items[0]?.produto||'').localeCompare(String(y.items[0]?.produto||''),'pt',{sensitivity:'base'})||String(y.data||'').localeCompare(String(x.data||''))):((x,y)=>String(y.data||'').localeCompare(String(x.data||''))||String(y.key).localeCompare(String(x.key))));
+  const ordSeg=`<div class="fgrp"><span class="lbl">Ordenar</span><div class="seg" role="group" aria-label="Ordenar">${[['recente','Mais recente'],['nome','Nome A–Z']].map(([v,l])=>`<button type="button" data-act="fseg" data-t="vendas" data-k="ordem" data-v="${v}" aria-pressed="${ord===v}">${l}</button>`).join('')}</div></div>`;
   const row=gr=>{
     if(gr.n===1){const r=gr.items[0];return `<div class="vrow ${CAN?'click':''}" ${CAN?`role="button" tabindex="0" data-act="edit" data-col="vendas" data-id="${esc(r.id)}"`:''}>${pthumb(r)}<div class="vmain"><b>${esc(r.cliente||'Sem cliente')}</b><small>${esc(r.produto||'Sem produto')} · <strong>${eur(saleTotal(r))}</strong></small>${prazoTag(prazoInfo(r.entrega,r.producao))}</div><div class="vst">${pillSel('vendas',r.id,'pagamento',PAG,r.pagamento)}${pillSel('vendas',r.id,'producao',PROD,r.producao)}</div></div>`}
     const names=gr.items.map(x=>x.produto||'Sem produto').join(', ');
@@ -2175,7 +2189,7 @@ VIEWS.vendas=function(){
   };
   return head('Vendas','Toca numa venda para ver os detalhes. Altera o pagamento e a produção diretamente na lista.',addBtn('vendas','Nova venda'))+
     kpis([{l:'Receitas',v:eur(T.rec),s:`${all.length} vendas${T.oferta?' · '+eur(T.oferta)+' em ofertas, fora das receitas':''}`},{l:'Recebido',v:eur(T.pago)},{l:'Por receber',v:eur(T.porPagar)},{l:'Por entregar',v:nf(porEntregar)}],'row1')+
-    `<div class="panel"><div class="lh"><h2 class="sec-h">Lista de vendas</h2><span class="lhs">${rows.length} ${rows.length===1?'venda':'vendas'} · <b>${eur(sum(rows,x=>x.total))}</b></span></div><div class="tools">${search('vendas','Pesquisar produto ou cliente')}<div class="fscroll">${fseg('vendas','pagamento',PAG,'Pagamento')}${fseg('vendas','producao',PROD,'Produção')}</div></div>${rows.length?`<div class="vl">${rows.map(row).join('')}</div>`:`<div class="empty"><b>Sem vendas para mostrar</b>Ajusta os filtros ou adiciona uma nova venda.</div>`}</div>`;
+    `<div class="panel"><div class="lh"><h2 class="sec-h">Lista de vendas</h2><span class="lhs">${rows.length} ${rows.length===1?'venda':'vendas'} · <b>${eur(sum(rows,x=>x.total))}</b></span></div><div class="tools">${search('vendas','Pesquisar produto ou cliente')}<div class="fscroll">${ordSeg}${fseg('vendas','pagamento',PAG,'Pagamento')}${fseg('vendas','producao',PROD,'Produção')}</div></div>${rows.length?`<div class="vl">${rows.map(row).join('')}</div>`:`<div class="empty"><b>Sem vendas para mostrar</b>Ajusta os filtros ou adiciona uma nova venda.</div>`}</div>`;
 };
 
 VIEWS.materiais=function(){
@@ -3389,7 +3403,7 @@ VIEWS.clientes=function(){
   const cols=[{k:'nome',l:'Cliente',cls:'name'},{k:'telefone',l:'Telefone',r:r=>dash(esc(r.telefone))},{k:'email',l:'Email',r:r=>dash(esc(r.email))},{k:'nif',l:'NIF',r:r=>dash(esc(r.nif))},{k:'destino',l:'Envio',r:r=>dash(esc(window.destName(r.destino)))},{k:'_n',l:'Vendas',n:1,r:r=>nf(r._n)},{k:'_tot',l:'Valor vendido',n:1,r:r=>eur(r._tot)}];
   const semBase=[...new Set(S.vendas.map(v=>(v.cliente||'').trim()).filter(Boolean))].filter(n=>!S.clientes.some(c=>norm(c.nome)===norm(n)));
   return head('Clientes','Base de clientes para orçamentos e vendas.',`${CAN&&semBase.length?`<button class="btn" type="button" data-act="cliImport">Importar ${semBase.length} das vendas</button>`:''}${addBtn('clientes','Novo cliente')}`)+
-    `<div class="panel"><div class="tools">${search('clientes','Pesquisar cliente, email, telefone…')}</div>${rows.length?`<div class="vl cl">${rows.slice().sort((a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt')).map(c=>{const sub=[c.telefone,c.destino?window.destName(c.destino):''].filter(Boolean).map(esc).join(' · ');return `<div class="vrow ${CAN?'click':''}" ${CAN?`role="button" tabindex="0" data-act="cliOpen" data-id="${esc(c.id)}"`:''}><span class="avt" aria-hidden="true">${esc((c.nome||'?').trim().charAt(0).toUpperCase())}</span><div class="vmain"><b>${esc(c.nome||'Sem nome')}</b><small>${sub||'Sem contacto'}</small></div><div class="cst"><strong>${c._tot?eur(c._tot):'—'}</strong><small>${c._n} ${c._n===1?'venda':'vendas'}</small></div></div>`}).join('')}</div>`:`<div class="empty"><b>Sem clientes</b>Adiciona um cliente ou importa os nomes que já usaste nas vendas.</div>`}</div>`;
+    `<div class="panel"><div class="tools">${search('clientes','Pesquisar cliente, email, telefone…')}</div>${rows.length?`<div class="vl clv">${rows.slice().sort((a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt')).map(c=>{const sub=[c.telefone,c.destino?window.destName(c.destino):''].filter(Boolean).map(esc).join(' · ');return `<div class="vrow ${CAN?'click':''}" ${CAN?`role="button" tabindex="0" data-act="cliOpen" data-id="${esc(c.id)}"`:''}><span class="avt" aria-hidden="true">${esc((c.nome||'?').trim().charAt(0).toUpperCase())}</span><div class="vmain"><b>${esc(c.nome||'Sem nome')}</b><small>${sub||'Sem contacto'}</small></div><div class="cst"><strong>${c._tot?eur(c._tot):'—'}</strong><small>${c._n} ${c._n===1?'venda':'vendas'}</small></div></div>`}).join('')}</div>`:`<div class="empty"><b>Sem clientes</b>Adiciona um cliente ou importa os nomes que já usaste nas vendas.</div>`}</div>`;
 };
 function cliModal(id){
   const c=S.clientes.find(x=>x.id===id);if(!c)return '';
