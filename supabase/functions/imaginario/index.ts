@@ -51,7 +51,8 @@ Deno.serve(async (req) => {
         body: JSON.stringify(args),
       });
       const data = await r.json().catch(() => ({}));
-      return json(data, r.ok ? 200 : r.status);
+      if (!r.ok) return json({ erro: 'Firecrawl ' + r.status + ': ' + (data.error || data.message || JSON.stringify(data).slice(0, 300)) }, r.status);
+      return json(data);
     }
 
     return json({ erro: "Tipo de pedido desconhecido" }, 400);

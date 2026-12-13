@@ -3932,7 +3932,7 @@ Object.assign(ACT,{
         :c==='needs_reauth'?'A chave da Firecrawl foi recusada. Confirma-a no Supabase (Edge Functions › Secrets).'
         :c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'É preciso permitir o conector Firecrawl para esta página. Carrega outra vez em Obter e aceita o pedido.'
         :e&&e.message==='nodata'?'Este modelo não tem perfil de impressão com peso e tempo. Usa uma captura ou o .3mf, ou preenche à mão.'
-        :'Não consegui obter o modelo agora. Tenta de novo, usa uma captura ou preenche à mão.';
+        :'Não consegui obter o modelo agora'+(e&&e.message&&e.message!=='nodata'?' ('+e.message+')':'')+'. Tenta de novo, usa uma captura ou preenche à mão.';
     }
     w.busy=false;render();
   }

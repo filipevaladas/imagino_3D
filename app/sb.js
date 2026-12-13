@@ -282,7 +282,19 @@
     const m = r.text.match(/[\[{][\s\S]*[\]}]/);
     try { return JSON.parse(m ? m[0] : r.text); } catch (e) { throw fail('bad_json', 'Resposta sem JSON válido.', r.text); }
   };
-  const MCP = { callTool: async (_server, _tool, args) => callFn({ tipo: 'firecrawl', args }) };
+  const MCP = {
+    callTool: async (_server, _tool, args) => {
+      const r = await callFn({ tipo: 'firecrawl', args });
+      // a Firecrawl pode responder 200 com um erro dentro (ex.: termos por aceitar, sem créditos)
+      const a = r && r.data && Array.isArray(r.data.alexandria) ? r.data.alexandria[0] : null;
+      if (a && (a.error || a.data == null)) {
+        const er = a.error || {};
+        throw fail(er.code || 'erro', 'Firecrawl: ' + (er.message || er.code || JSON.stringify(a).slice(0, 200)));
+      }
+      if (r && r.success === false) throw fail('erro', 'Firecrawl: ' + (r.error || 'pedido recusado'));
+      return r;
+    }
+  };
 
   /* O gestor pede as capacidades através de claude.use(nome). */
   window.claude = {
