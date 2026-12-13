@@ -645,21 +645,21 @@ body[data-view=orcamento] #agent-fab{bottom:calc(144px + env(safe-area-inset-bot
 #agent-panel{inset:0;width:auto;height:auto;border-radius:0;border:0}
 #agent-panel header{padding-top:max(12px,env(safe-area-inset-top,0px))}
 body.agent-open{overflow:hidden}}
-/* tema Noite (inspirado no kit Task UI): azul-noite, cartões translúcidos, SF Pro */
-:root:root body{background-attachment:fixed}
-:root:root .btn{border-color:rgba(124,145,255,.28);}
+/* legado (tema Noite): só ficam as regras ainda em uso — limpeza de 2026-12-13 */
+
+
 :root:root .btn:hover{border-color:var(--accent);background:rgba(79,109,255,.14)}
-:root:root input,:root:root select,:root:root textarea{border-color:rgba(124,145,255,.25)!important;}
+
 :root:root input::placeholder,:root:root textarea::placeholder{color:var(--ink-3)}
 :root:root .seg button{border-radius:999px}
-:root:root .seg button[aria-pressed=true]{background:linear-gradient(135deg,#4f6dff,#3053e0);box-shadow:0 4px 14px rgba(48,83,224,.5)}
-:root:root .tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--accent)}
-:root:root .dlg{background:linear-gradient(170deg,#141a58,#0b0f33);border:1px solid rgba(124,145,255,.2);border-radius:28px}
-:root:root .dlg h2{background:transparent}
-:root:root .dbox,:root:root .sum>div{background:rgba(255,255,255,.04);border:1px solid rgba(124,145,255,.14);border-radius:16px}
-:root:root .side a[aria-current=page],:root:root .side .on{background:linear-gradient(135deg,#4f6dff,#3053e0);color:#fff;border-radius:14px}
+
+
+
+
+
+
 :root:root table.rt td,:root:root table.rt th{border-color:rgba(124,145,255,.12)}
-@media (max-width:860px){:root:root .bn [aria-current=page]{background:linear-gradient(135deg,#4f6dff,#3053e0);color:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(48,83,224,.55)}
+@media (max-width:860px){
 #agent-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 body[data-view=orcamento] #agent-fab{bottom:calc(158px + env(safe-area-inset-bottom,0px))}}
 @media (max-width:860px){:root:root .orc-bar{left:14px;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;}
@@ -668,20 +668,19 @@ body[data-view=orcamento] #agent-fab{bottom:calc(158px + env(safe-area-inset-bot
 .kpi{display:flex;flex-direction:column;gap:2px;padding:16px 16px 14px}
 .kpi .kic{width:34px;height:34px;display:grid;place-items:center;align-self:flex-end;}
 .kpi .kic svg{width:18px;height:18px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.kpi .kic.o{background:rgba(223,122,66,.2);color:#f0a16f}
-.kpi .kic.g{background:rgba(61,220,151,.18);color:#3ddc97}
+
+
 .kpi .kic{position:absolute;top:14px;right:14px;margin:0}
 .kpi .v{font-size:30px;margin-top:18px;line-height:1.05}
 .kpi .l{order:2;margin-top:4px;}
 .kpi .s{order:3}
-@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr!important}
-.kpi .v{font-size:24px}}
+
 :root:root .tabs{gap:8px;padding:2px 0 6px}
 :root:root .tabs button{padding:8px 16px;border-radius:999px;}
-:root:root .tabs button[aria-selected=true]{background:linear-gradient(135deg,#4f6dff,#3053e0);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(48,83,224,.5)}
+
 :root:root .vrow:active{transform:scale(.99)}
 :root:root .ptabs button{padding:8px 16px}
-:root:root .ptabs button[aria-pressed="true"]{background:linear-gradient(135deg,#4f6dff,#3053e0);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(48,83,224,.5)}
+
 /* orçamento mais compacto */
 :root:root .orc-form{gap:10px}
 :root:root .orc .panel.pad{padding:12px 14px}
@@ -696,26 +695,26 @@ body[data-view=orcamento] #agent-fab{bottom:calc(158px + env(safe-area-inset-bot
 :root:root .orc .omat{margin-bottom:6px;gap:8px}
 :root:root .orc-col>summary{min-height:28px}
 @media (max-width:860px){:root:root .orc .fgrid{grid-template-columns:1fr 1fr}
-:root:root .orc .fgrid .fld.full{grid-column:1/-1}}
-/* ===== Liquid Glass ===== */
-:root:root{--glass-line:rgba(255,255,255,.2);--glass-hi:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06),inset 1px 0 0 rgba(255,255,255,.12),inset -1px 0 0 rgba(255,255,255,.06);--glass-sh:0 14px 36px rgba(3,4,26,.42);}
+}
+/* ===== legado (Liquid Glass): só ficam as regras ainda em uso ===== */
+
 :root:root body::before{position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(42% 32% at 12% 10%,rgba(79,109,255,.75),transparent 70%),radial-gradient(38% 30% at 92% 22%,rgba(160,80,255,.55),transparent 70%),radial-gradient(40% 34% at 18% 62%,rgba(245,0,137,.38),transparent 70%),radial-gradient(44% 34% at 88% 88%,rgba(254,80,48,.34),transparent 70%),radial-gradient(40% 30% at 50% 100%,rgba(48,190,255,.35),transparent 70%)}
 :root:root .panel,:root:root .kpi,:root:root .dlg,:root:root .dbox,:root:root .sum>div,:root:root #agent-panel,:root:root .orc-bar,:root:root .bn,:root:root .bsheet{background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-hi),var(--glass-sh);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
-:root:root .dlg{background:linear-gradient(150deg,rgba(60,74,190,.62),rgba(20,26,90,.72));border-radius:28px}
-:root:root .dbox,:root:root .sum>div{border-radius:20px;box-shadow:var(--glass-hi)}
-:root:root .btn.pri{border:1px solid rgba(255,255,255,.35);}
-:root:root .seg,:root:root .tabs,:root:root .ptabs button,:root:root .tabs button,:root:root .chipb,:root:root .pill{border-color:var(--glass-line)}
-:root:root .seg button[aria-pressed=true],:root:root .tabs button[aria-selected=true],:root:root .ptabs button[aria-pressed="true"]{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14));color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:var(--glass-hi),0 4px 14px rgba(0,0,0,.25)}
-:root:root .side a[aria-current=page],:root:root .side .on{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.35);box-shadow:var(--glass-hi);border-radius:16px}
+
+
+
+
+
+
 :root:root body>header,:root:root #app>header,:root:root .app>header{background:rgba(255,255,255,.06);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom:1px solid var(--glass-line)}
-@media (max-width:860px){:root:root .bn [aria-current=page]{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.4);box-shadow:var(--glass-hi),0 4px 14px rgba(0,0,0,.25);color:#fff}
+@media (max-width:860px){
 :root:root #agent-panel{border-radius:0}}
 :root:root #agent-fab{background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.1)),linear-gradient(135deg,#4f6dff,#f50089);border:1px solid rgba(255,255,255,.45);box-shadow:var(--glass-hi),0 12px 30px rgba(120,60,255,.5)}
 :root:root .ag-a{background:rgba(255,255,255,.1);border:1px solid var(--glass-line)}
 :root:root .ag-u{background:linear-gradient(135deg,rgba(110,138,255,.95),rgba(48,83,224,.9));border:1px solid rgba(255,255,255,.3)}
 :root:root .wd header{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root:root .wd h3{background:transparent;border:0;box-shadow:none}
-@media (max-width:860px){:root:root .bn{background-color:rgba(12,16,58,.5)}}
+
 /* produção: lotes mobile first */
 .plan{min-width:0}
 @media (max-width:860px){.seg[aria-label="Secção de produção"]{flex-wrap:nowrap}
@@ -1006,41 +1005,40 @@ body[data-role="editor"] [data-act="delRec"],body[data-role="editor"] [data-act^
 .bscrim{animation:mfade .2s both}
 #auth:not([hidden]) .auth-card{animation:mrise .36s cubic-bezier(.22,1,.36,1) both}
 .kpi,.panel{transition:box-shadow .25s,transform .25s}}
-/* ===== Tema Financy: claro, cartões coloridos, Plus Jakarta Sans ===== */
-/* ===== Tema Financy: claro, cartões coloridos, Plus Jakarta Sans ===== */
+/* ===== legado (tema Financy): só ficam as regras ainda em uso ===== */
 :root:root:root:root:root,:root[data-theme]:root:root:root:root{--glass-line:#E6E6EB;--glass-hi:none;--glass-sh:none;}
-:root:root:root:root:root .dlg{border-radius:20px;border:0;box-shadow:0 20px 60px rgba(36,36,36,.25)}
-:root:root:root:root:root .dlg h2{background:#fff}
+
+
 :root:root:root:root:root .kpi{position:relative;overflow:hidden}
-:root:root:root:root:root .kpis .kpi:nth-child(6n+1){background:#242424;color:#fff}
-:root:root:root:root:root .kpis .kpi:nth-child(6n+2){background:#377CC8;color:#fff}
-:root:root:root:root:root .kpis .kpi:nth-child(6n+3){background:#469B88;color:#fff}
-:root:root:root:root:root .kpis .kpi:nth-child(6n+4){background:#E0533D;color:#fff}
-:root:root:root:root:root .kpis .kpi:nth-child(6n+5){background:#EED868;color:#242424}
+
+
+
+
+
 :root:root:root:root:root .kpis .kpi:nth-child(6n+6){background:#E78C9D;color:#242424}
 :root:root:root:root:root .kpis .kpi:nth-child(6n+1)::after{content:"";position:absolute;right:-26px;top:-26px;width:86px;height:86px;border-radius:50%;background:#377CC8;opacity:.9}
 :root:root:root:root:root .kpis .kpi:nth-child(6n+1)::before{content:"";position:absolute;right:30px;top:-18px;width:44px;height:44px;border-radius:50%;background:#EEB84A;opacity:.95}
-:root:root:root:root:root .kpis .kpi:nth-child(6n+5) .kic,:root:root:root:root:root .kpis .kpi:nth-child(6n+6) .kic{background:rgba(36,36,36,.12)}
+
 :root:root:root:root:root .kpi.bad{box-shadow:inset 0 0 0 2px #fff}
 :root:root:root:root:root .btn:hover{background:#F5F5F7;border-color:#B9B9C4}
 :root:root:root:root:root .btn.pri:hover,:root:root:root:root:root .btn.primary:hover{background:#3a3a3a}
 :root:root:root:root:root input:focus,:root:root:root:root:root select:focus,:root:root:root:root:root textarea:focus{border-color:#377CC8!important;box-shadow:0 0 0 3px rgba(55,124,200,.18)!important;outline:0}
 :root:root:root:root:root input::placeholder,:root:root:root:root:root textarea::placeholder{color:#8A8A96}
-:root:root:root:root:root .seg button[aria-pressed=true],:root:root:root:root:root .tabs button[aria-selected=true],:root:root:root:root:root .ptabs button[aria-pressed="true"]{background:#242424;color:#fff;border-color:#242424;box-shadow:none}
+
 :root:root:root:root:root .vrow:hover{border-color:#CFCFD9;box-shadow:0 6px 18px rgba(36,36,36,.07)}
 :root:root:root:root:root .pill{border:1px solid color-mix(in srgb,currentColor 30%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
 :root:root:root:root:root .chipb{background:#fff;border-color:var(--line-2)}
-:root:root:root:root:root .side{border-right:1px solid var(--line);}
-:root:root:root:root:root .side a[aria-current=page],:root:root:root:root:root .side .on{background:#242424;color:#fff;border:0;box-shadow:none;border-radius:12px}
+
+
 :root:root:root:root:root body>header,:root:root:root:root:root #app>header,:root:root:root:root:root .app>header{background:#fff;border-bottom:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
 :root:root:root:root:root .status{color:var(--ink-3)}
 :root:root:root:root:root .hint{color:var(--ink-3)}
 @media (max-width:860px){:root:root:root:root:root .bn [aria-current=page]{background:#242424;color:#fff;border:0;box-shadow:none;border-radius:20px}
-:root:root:root:root:root .bn a,:root:root:root:root:root .bn button{background:transparent}
+
 :root:root:root:root:root .bsheet{border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(36,36,36,.18)}
 :root:root:root:root:root .bgrid a{background:#F5F5F7;color:var(--ink-2);border:0}
 :root:root:root:root:root .bgrid a[aria-current=page]{background:#242424;color:#fff}
-:root:root:root:root:root .dlg{border-radius:0}}
+}
 :root:root:root:root:root #agent-fab{background:#242424;border:3px solid #fff;box-shadow:0 10px 28px rgba(36,36,36,.35)}
 :root:root:root:root:root .ag-a{background:#F1F1F4;border:0;color:var(--ink)}
 :root:root:root:root:root .ag-u{background:#242424;border:0;color:#fff}
@@ -1056,34 +1054,34 @@ body[data-role="editor"] [data-act="delRec"],body[data-role="editor"] [data-act^
 :root:root:root:root:root .auth-err,:root:root:root:root:root .auth-merr{color:var(--bad)}
 :root:root:root:root:root .auth-card .btn.primary{background:#242424;color:#fff}
 :root:root:root:root:root .kpi>*{position:relative;z-index:1}
-:root:root:root:root:root .side a[aria-current=page],:root:root:root:root:root .side .on{color:#fff}
-:root:root:root:root:root .wd.t-kpi{border:0;color:var(--ink);position:relative;overflow:hidden}
-:root:root:root:root:root .wd.t-kpi *{color:inherit}
-:root:root:root:root:root .wd.t-kpi:nth-child(6n+1){background:#242424;color:#fff}
-:root:root:root:root:root .wd.t-kpi:nth-child(6n+2){background:#377CC8;color:#fff}
-:root:root:root:root:root .wd.t-kpi:nth-child(6n+3){background:#469B88;color:#fff}
-:root:root:root:root:root .wd.t-kpi:nth-child(6n+4){background:#E0533D;color:#fff}
-:root:root:root:root:root .wd.t-kpi:nth-child(6n+5){background:#EED868;color:#242424}
-:root:root:root:root:root .wd.t-kpi:nth-child(6n+6){background:#E78C9D;color:#242424}
-:root:root:root:root:root .wd.t-kpi .v{font-weight:800}
-:root:root:root:root:root .wd.t-kpi:nth-child(6n+1)::after{content:"";position:absolute;right:-26px;top:-26px;width:86px;height:86px;border-radius:50%;background:#377CC8;opacity:.9;pointer-events:none}
-:root:root:root:root:root .wd.t-kpi:nth-child(6n+1)::before{content:"";position:absolute;right:30px;top:-18px;width:44px;height:44px;border-radius:50%;background:#EEB84A;opacity:.95;pointer-events:none}
-:root:root:root:root:root .wd.t-kpi>*{position:relative;z-index:1}
-:root:root:root:root:root .pill select{box-shadow:none!important;border-radius:0!important}
-:root:root:root:root:root .chk input[type=checkbox],:root:root:root:root:root input[type=checkbox][role=switch]{border-radius:99px!important;transition:background .2s}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 :root:root:root:root:root .chk input[type=checkbox]:checked,:root:root:root:root:root input[type=checkbox][role=switch]:checked{background:#469B88!important}
 :root:root:root:root:root .chk input[type=checkbox]::after{box-shadow:0 1px 3px rgba(0,0,0,.3)}
 :root:root:root:root:root .chk input[type=checkbox]:focus-visible{box-shadow:0 0 0 3px rgba(70,155,136,.3)!important}
-:root:root:root:root:root .orc-bar .btn.pri{background:#fff;border-color:#fff;color:#1F5FA6;font-weight:700}
+
 :root:root:root:root:root .orc-bar .btn.pri:hover{background:#EAF2FB}
 @media (max-width:860px){:root:root:root:root:root .bn{align-items:center;gap:0}
 :root:root:root:root:root .bn a,:root:root:root:root:root .bn button{font-size:11px;font-weight:600;letter-spacing:0;gap:2px;padding:6px 0;min-height:50px;white-space:nowrap;border-radius:20px}
 :root:root:root:root:root .bn a svg,:root:root:root:root:root .bn button svg{width:20px;height:20px}
 :root:root:root:root:root .bn a span,:root:root:root:root:root .bn button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-:root:root:root:root:root .bn [aria-current=page]{background:#fff;color:#242424;box-shadow:none}
+
 :root:root:root:root:root .bn .bn-ia{flex:0 0 76px;position:relative;margin-top:-30px;color:#fff;overflow:visible;min-height:0;padding:0;gap:3px}
 :root:root:root:root:root .bn .bn-ia svg.imag{width:58px;height:58px;padding:9px;border-radius:50%;box-sizing:border-box;overflow:visible}
-:root:root:root:root:root .bn .bn-ia span{font-size:10px}
+
 :root:root:root:root:root #agent-fab{display:none!important}
 :root:root:root:root:root #agent-hi{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;width:max-content;max-width:calc(100vw - 32px)}
 :root:root:root:root:root .bsheet{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
@@ -1092,8 +1090,8 @@ body[data-role="editor"] [data-act="delRec"],body[data-role="editor"] [data-act^
 :root:root:root:root:root .seg button{flex:1 0 auto;white-space:nowrap}
 :root:root:root:root:root #modal .seg button{flex:1 1 0;min-width:0;font-size:12px;padding:8px 4px;letter-spacing:-.01em;text-overflow:ellipsis;overflow:hidden}
 :root:root:root:root:root #modal .seg button{flex:1 1 auto;min-width:0;font-size:12px;padding:8px 6px;text-overflow:clip;overflow:visible}
-:root:root:root:root:root .wd.t-kpi .s.pc{font-size:13px;opacity:.95;margin-top:2px}
-:root:root:root:root:root .wd.t-kpi .s.pc b{font-weight:800;font-size:15px}
+
+
 :root:root:root:root:root .rt.mat td.name .mt{display:block;font-weight:600}
 :root:root:root:root:root .rt.mat .tl{display:inline-block;margin-top:5px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;color:var(--tc);background:color-mix(in srgb,var(--tc) 18%,transparent)}
 @media (max-width:700px){:root:root:root:root:root .rt.mat tbody tr{grid-template-columns:minmax(0,1fr) auto;row-gap:0;align-items:start;margin-bottom:8px}
@@ -1104,7 +1102,7 @@ body[data-role="editor"] [data-act="delRec"],body[data-role="editor"] [data-act^
 :root:root:root:root:root .rt.mat tfoot td{grid-column:auto;display:block}}
 @media (max-width:700px){:root:root:root:root:root .rt.mat tbody tr{padding:10px 11px}
 :root:root:root:root:root .rt.mat td.name{font-size:14px;letter-spacing:-.01em}
-:root:root:root:root:root .rt.mat td.tot{font-size:14px}}
+}
 @media (max-width:700px){:root:root:root:root:root .rt.mat tbody tr{column-gap:0}
 :root:root:root:root:root .rt.mat td.name{padding-right:9px}
 :root:root:root:root:root .rt.mat td.tot{display:flex;min-width:74px;padding-left:9px;border-left:1px solid var(--line);color:var(--ink)}}
@@ -1124,41 +1122,41 @@ body[data-role="editor"] [data-act="delRec"],body[data-role="editor"] [data-act^
 @keyframes sp{to{transform:rotate(360deg)}}
 .hint.warn{color:var(--bad)}
 .pfbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0 10px;font-size:13px;color:var(--ink-3)}
-.pfbar.on{position:sticky;top:0;z-index:5;background:var(--surface);color:var(--ink)}
-.pfbar .btn.pri{margin-left:auto}
+
+
 .pfck{width:24px;height:24px;border-radius:10px;border:1.5px solid #C5C8CF;display:grid;place-items:center;padding:0;cursor:pointer}
 .pfck svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.pfck[aria-pressed="true"]{background:#377CC8;border-color:#377CC8}
-.pfck[aria-pressed="true"] svg{opacity:1}
+
+
 td.selc{width:36px}
 .cl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .cl.on .vmain b{color:var(--accent)}
-.cl-th{flex:none;width:46px;height:46px;border-radius:12px;overflow:hidden;display:grid;place-items:center}
-.cl-th img{width:100%;height:100%;object-fit:cover}
-.cl-th img.lg{width:60%;height:auto;opacity:.6}
+
+
+
 .cl .vmain{flex:1;min-width:0}
-.cl-a{display:flex;gap:6px;flex:none}
+
 @media (max-width:700px){.cl{flex-wrap:wrap}
-.cl-a{width:100%;justify-content:flex-end}
+
 .rt tr{position:relative}
 .rt td.selc{position:absolute;top:12px;right:12px;width:auto;display:block;padding:0;z-index:2}
-.rt td.selc::before{display:none}}
+}
 /* cartões do catálogo: o espaço da descrição é o que sobra à imagem */
 .cc .cim{flex:0 0 44%}
-.g3 .cc .cim{flex:0 0 40%}
+
 .cc .ctx{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.cc .ctx p{flex:1 1 0;min-height:0;max-height:none;overflow:hidden}
+
 .cc .cprice{margin-top:auto;align-self:flex-start;flex:none}
-.cc .ctx p+.cprice{margin-top:8px}
-.g1 .cc .cim{flex:0 0 52%}
-.g1 .cc .cprice{margin-top:18px}
-.cgrid.g4{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:14px}
-.g4 .cc{flex-direction:row}
-.g4 .cc .cim{flex:0 0 34%}
-.g4 .ctx{padding:14px 20px}
-.g4 .ctx h3{font-size:20px}
-.g4 .ctx p{font-size:13.5px;line-height:1.45}
-.g4 .cprice{font-size:15px}
+
+
+
+
+
+
+
+
+
+
 @media (max-width:700px){:root:root:root:root:root .rt.pf tbody tr{column-gap:10px;align-items:center;padding:10px 12px}
 :root:root:root:root:root .rt.pf td.selc{position:static;grid-column:1;grid-row:1;display:block}
 :root:root:root:root:root .rt.pf td.thc{grid-column:2;grid-row:1}
@@ -1174,94 +1172,85 @@ td.selc{width:36px}
 .vgl .vmain{flex:1;min-width:0}
 .vgl .vst{display:flex;gap:6px;align-items:center;flex:none}
 @media (max-width:700px){.vgl{flex-wrap:wrap}
-.vgl .vst{width:100%;padding-left:60px}}
+}
 /* rodapé do formulário sempre visível */
 .dlg .dfoot{position:sticky;bottom:0;z-index:6;margin:4px -20px -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line,rgba(0,0,0,.08));border-radius:0 0 inherit inherit;box-shadow:0 -8px 16px -10px rgba(0,0,0,.12)}
-:root:root:root:root:root .dlg .dfoot{background:#fff}
+
 @media (max-width:860px){.dlg .dfoot{margin:4px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}}
 @media (min-width:861px){#modal{padding-bottom:0}
 .dlg{margin-bottom:32px}
-.dlg .dfoot{border-radius:0 0 20px 20px}}
+}
 /* total do orçamento no resumo */
 .orc-bar .obp{display:flex;gap:18px;align-items:flex-end;min-width:0}
 .orc-bar .obp b{font-size:18px;white-space:nowrap}
 .rhead .rtot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.1))}
 .rhead .rtot small{display:block;font-size:12px;opacity:.75}
 .rhead .rtot b{font-size:22px;font-weight:800}
-/* ===== Sistema de design IMAGINO 3D: violeta de ação, Montserrat, cartões brancos com sombra suave ===== */
-@media (prefers-color-scheme:dark){:root:root:root:root:root:root:not([data-theme="light"]){--bg:#0f0c17;--surface:#17131f;--surface-2:#1d1827;--surface-3:#221c2d;
-  --line:#2f2840;--line-2:#3d3552;--line-strong:#6f6884;
-  --ink:#f4f1f8;--ink-2:#a59fb5;--ink-3:#8f89a1;
-  --accent:#b07cff;--accent-soft:#241a35;--accent-ink:#ffffff;--accent-hot:#ff6aa8;--tint-ember:#2a1a20;
-  --good:#4cc98a;--good-soft:#12301f;--warn:#f2a93b;--warn-soft:#382a10;--bad:#ff7a7a;--bad-soft:#3d1d1f;
-  --info:#8ea2ff;--info-soft:#1e2347;--mute:#a59fb5;--mute-soft:#221c2d;
-  --s1:#6b82ff;--s2:#ff6a4d;--s3:#b07cff;--s4:#f0508f;--s5:#ff3d9a;--s6:#8f89a1;--s7:#a050ff;--s8:#ff9d82;
-  --shadow:0 8px 24px rgba(0,0,0,.45);--shadow-control:0 2px 8px rgba(0,0,0,.5);--shadow-fab:0 8px 20px rgba(221,36,118,.45);color-scheme:dark}}
+/* ===== legado (tema claro anterior): só ficam as regras ainda em uso ===== */
+
 html:root{background:var(--bg)}
 :root:root:root:root:root:root body{-webkit-font-smoothing:antialiased}
 :root:root:root:root:root:root body::before{display:none!important;content:none!important}
 /* cartões: brancos, sem contorno, sombra larga e suave */
 :root:root:root:root:root:root .dbox{background:var(--surface-2);border:0;border-radius:16px;box-shadow:none}
 :root:root:root:root:root:root .sum>div{border-radius:16px}
-:root:root:root:root:root:root .wd.t-kpi{background:var(--surface)}
+
 :root:root:root:root:root:root .dlg{background:var(--surface);border:0;border-radius:20px;box-shadow:0 24px 64px rgba(23,18,31,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
 :root:root:root:root:root:root .dlg h2{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);font-weight:800;letter-spacing:-.01em;padding-bottom:12px}
 :root:root:root:root:root:root .dlg .dfoot{background:var(--surface);border-top:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-@media (min-width:861px){:root:root:root:root:root:root .dlg .dfoot{border-radius:0 0 20px 20px}}
-:root:root:root:root:root:root .pfbar.on{background:var(--accent-soft);border-radius:14px;padding:8px 12px;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+
 /* menu lateral */
 @media (min-width:861px){:root:root:root:root:root:root .shell{grid-template-columns:244px minmax(0,1fr)}
 :root:root:root:root:root:root .side{padding:18px 12px 14px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:none}
 :root:root:root:root:root:root .side::-webkit-scrollbar{display:none}}
 :root:root:root:root:root:root .side a{font-weight:600;transition:background .15s,color .15s}
-:root:root:root:root:root:root .side a:hover{background:var(--surface-3);color:var(--ink)}
+
 :root:root:root:root:root:root .side a[aria-current=page],:root:root:root:root:root:root .side .on{background:var(--accent-soft);color:var(--accent);font-weight:700;border:0;box-shadow:none}
 :root:root:root:root:root:root .acct{background:var(--surface-2);border:0;box-shadow:none;border-radius:16px}
 /* indicadores: cartões brancos, etiqueta em maiúsculas espaçadas */
 :root:root:root:root:root:root .kpi::before,:root:root:root:root:root:root .kpi::after,:root:root:root:root:root:root .wd.t-kpi::before,:root:root:root:root:root:root .wd.t-kpi::after{display:none!important}
-:root:root:root:root:root:root .kpi .l,:root:root:root:root:root:root .wd.t-kpi h3,:root:root:root:root:root:root .wd.t-kpi .l{opacity:1}
-:root:root:root:root:root:root .kpi .v,:root:root:root:root:root:root .wd.t-kpi .v{font-weight:800;font-variant-numeric:tabular-nums}
-:root:root:root:root:root:root .kpi .s,:root:root:root:root:root:root .wd.t-kpi .s{opacity:1}
-:root:root:root:root:root:root .kpi .s b,:root:root:root:root:root:root .wd.t-kpi .s b{color:var(--ink)}
-:root:root:root:root:root:root .kpi .kic,:root:root:root:root:root:root .kpi .kic.r{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+
+
+
+
 :root:root:root:root:root:root .kpi.bad .v,:root:root:root:root:root:root .kpis .kpi.bad .v{color:var(--accent-hot)!important}
 /* botões: pílula; principal em violeta */
-:root:root:root:root:root:root .btn{-webkit-backdrop-filter:none;backdrop-filter:none;}
+
 :root:root:root:root:root:root .btn:hover{background:var(--surface-3)}
 :root:root:root:root:root:root .btn:active{transform:scale(.98)}
 :root:root:root:root:root:root .btn.pri:hover,:root:root:root:root:root:root .btn.primary:hover{background:#6c00da;filter:none}
 :root:root:root:root:root:root .btn[disabled],:root:root:root:root:root:root .btn:disabled{opacity:.45;box-shadow:none}
 /* campos: contorno forte, 10px */
-:root:root:root:root:root:root input,:root:root:root:root:root:root select,:root:root:root:root:root:root textarea{transition:border-color .15s}
+
 :root:root:root:root:root:root input:focus,:root:root:root:root:root:root select:focus,:root:root:root:root:root:root textarea:focus{border-color:var(--accent)!important;box-shadow:none!important;outline:2px solid var(--accent);outline-offset:2px}
 :root:root:root:root:root:root input::placeholder,:root:root:root:root:root:root textarea::placeholder{color:var(--ink-3)}
 :root:root:root:root:root:root .pill select,:root:root:root:root:root:root .pill input{outline:0}
 :root:root:root:root:root:root .chk input[type=checkbox],:root:root:root:root:root:root input[type=checkbox][role=switch]{outline:0}
 :root:root:root:root:root:root .chk input[type=checkbox]:checked,:root:root:root:root:root:root input[type=checkbox][role=switch]:checked{background:#7f00ff!important}
 /* segmentos e separadores */
-:root:root:root:root:root:root .seg{-webkit-backdrop-filter:none;backdrop-filter:none}
+
 :root:root:root:root:root:root .tabs{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root:root:root:root:root:root .seg button{font-weight:600}
 :root:root:root:root:root:root .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);border:0;font-weight:700;box-shadow:var(--shadow-control)}
 :root:root:root:root:root:root .tabs button,:root:root:root:root:root:root .ptabs button{font-weight:600;}
-:root:root:root:root:root:root .tabs button[aria-selected=true],:root:root:root:root:root:root .ptabs button[aria-pressed="true"]{background:#7f00ff;color:#fff;box-shadow:none}
+
 :root:root:root:root:root:root .chipb{background:var(--surface-3);border:0}
 /* listas e tabelas */
-:root:root:root:root:root:root .vl .vrow,:root:root:root:root:root:root .vit{box-shadow:none}
+
 :root:root:root:root:root:root .vrow:hover{background:var(--surface-3);box-shadow:none}
 :root:root:root:root:root:root th,:root:root:root:root:root:root .th,:root:root:root:root:root:root .oq-th{background:transparent;}
-@media (min-width:701px){:root:root:root:root:root:root .rt tbody tr{background:transparent;border:0;border-radius:0;box-shadow:none}
-:root:root:root:root:root:root .rt tbody tr+tr{border-top:1px solid var(--line)}
-:root:root:root:root:root:root .rt tbody tr:hover{background:var(--surface-3)}}
+
 @media (max-width:700px){:root:root:root:root:root:root .rt tbody tr{border-radius:16px;box-shadow:none}}
-:root:root:root:root:root:root .pfck[aria-pressed="true"]{background:#7f00ff;border-color:#7f00ff}
-:root:root:root:root:root:root .vg .vth .vcnt{background:#7f00ff;color:#fff}
+
+
 :root:root:root:root:root:root nav a svg,:root:root:root:root:root:root .bn svg,:root:root:root:root:root:root .bgrid a svg,:root:root:root:root:root:root .ibtn svg{stroke-width:2}
 /* barras de progresso: trilho violeta claro, enchimento gradient-imagino */
 :root:root:root:root:root:root .bar .t{border-radius:9999px}
 /* títulos e texto */
 :root:root:root:root:root:root .vhead p,:root:root:root:root:root:root .muted{color:var(--ink-2)}
-:root:root:root:root:root:root .wd h3,:root:root:root:root:root:root .sec-h,:root:root:root:root:root:root .panel h2,:root:root:root:root:root:root .panel h3{font-weight:700;font-size:15px}
+
 :root:root:root:root:root:root .rt td::before{text-transform:uppercase;letter-spacing:.08em;font-weight:700;}
 :root:root:root:root:root:root .num,:root:root:root:root:root:root .v,:root:root:root:root:root:root td.num{font-variant-numeric:tabular-nums}
 :root:root:root:root:root:root :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1272,7 +1261,7 @@ html:root{background:var(--bg)}
 :root:root:root:root:root:root .ag-u{background:#7f00ff;color:#fff;border:0}
 :root:root:root:root:root:root #toast{box-shadow:0 12px 32px rgba(23,18,31,.4);-webkit-backdrop-filter:none;backdrop-filter:none}
 :root:root:root:root:root:root .orc-bar small{color:var(--ink-2)}
-:root:root:root:root:root:root .orc-bar b{color:var(--ink)}
+
 :root:root:root:root:root:root .ntb .ntn{box-shadow:0 0 0 2px var(--surface);background:var(--accent-hot)}
 /* autenticação: faixa gradient-ring no topo do cartão */
 :root:root:root:root:root:root #auth::before{display:none}
@@ -1280,20 +1269,20 @@ html:root{background:var(--bg)}
 :root:root:root:root:root:root .auth-card::before{content:"";display:block;position:absolute;left:0;right:0;top:0;height:5px;background:var(--g-ring)}
 :root:root:root:root:root:root .auth-card .btn.primary{background:#7f00ff;color:#fff}
 /* mobile: cabeçalho simples e barra de separadores em cartão */
-@media (max-width:860px){:root:root:root:root:root:root .bn [aria-current=page]{background:var(--accent-soft);color:var(--accent);box-shadow:none}
-:root:root:root:root:root:root .bn .bn-ia{background:transparent;box-shadow:none}
+@media (max-width:860px){
+
 :root:root:root:root:root:root .bn .bn-ia svg.imag{background:var(--g-imagino);border:4px solid var(--surface);box-shadow:var(--shadow-fab)}
-:root:root:root:root:root:root .bn .bn-ia span{color:var(--ink-2)}
+
 :root:root:root:root:root:root .bsheet{background:var(--surface);border-radius:20px 20px 0 0}
 :root:root:root:root:root:root .bgrid a{background:var(--surface-2);color:var(--ink-2)}
 :root:root:root:root:root:root .bgrid a[aria-current=page]{background:#7f00ff;color:#fff}
-:root:root:root:root:root:root .dlg{border-radius:0}
-:root:root:root:root:root:root .dlg h2,:root:root:root:root:root:root .dlg .dfoot{background:var(--surface)}}
-@media (prefers-reduced-motion:reduce){:root:root:root:root:root:root .btn,:root:root:root:root:root:root .side a,:root:root:root:root:root:root input{transition:none}}
-@media (prefers-contrast:more){:root:root:root:root:root:root .panel,:root:root:root:root:root:root .wd,:root:root:root:root:root:root .kpi{box-shadow:0 0 0 1px var(--ink)}}
+
+}
+
+
 /* acessibilidade e toque */
 :root:root:root:root:root:root .skip{position:fixed;left:12px;top:-64px;z-index:300;border:0;border-radius:9999px;padding:10px 18px;font:700 14px var(--f-body);transition:top .15s}
-:root:root:root:root:root:root .skip:focus{top:12px}
+
 :root:root:root:root:root:root .pill:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 :root:root:root:root:root:root .chk input[type=checkbox]:focus-visible,:root:root:root:root:root:root input[type=checkbox][role=switch]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :root:root:root:root:root:root .dlg:focus{outline:0}
@@ -1309,31 +1298,27 @@ html:root{background:var(--bg)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:9px 16px;border-radius:10px;font-size:13px;z-index:70;transition:opacity .2s;opacity:0;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1}
 .loading{padding:60px 20px;text-align:center;color:var(--ink-2)}
-@media (max-width:1100px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-.wd.w1,.addw{grid-column:span 3}
-.wd.w2,.wd.w3{grid-column:span 6}
-.wform{grid-template-columns:1fr}
-.wform .pv{position:static}}
+
 @media (max-width:860px){.shell{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:12px 40px}
 nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px;scrollbar-width:thin}
 nav a{padding:8px 12px;white-space:nowrap;background:var(--surface)}
-.status{display:none}}
-@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.wd.w1,.addw{grid-column:span 1}
-.wd.w2,.wd.w3{grid-column:span 2}
+}
+@media (max-width:600px){
+
+
 .fgrid{grid-template-columns:1fr}
 .bar{grid-template-columns:minmax(60px,38%) 1fr auto}
-.wd.t-kpi .v{font-size:23px}
-.donut{gap:12px}
-.donut svg{width:116px;height:116px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+}
+
 /* alinhamento fino com o sistema de design */
 :root:root:root:root:root:root .kpi .kic,:root:root:root:root:root:root .kpi .kic.r{border-radius:6px}
 :root:root:root:root:root:root .ibtn:hover{background:var(--accent-soft)}
-:root:root:root:root:root:root .btn.pri,:root:root:root:root:root:root .btn.primary,:root:root:root:root:root:root .auth-card .btn.primary{font-weight:700;}
-:root:root:root:root:root:root .vhead h1{font-size:40px;line-height:48px;font-weight:800;}
+
+
 @media (max-width:860px){:root:root:root:root:root:root .bn{left:0;right:0;bottom:0;padding:8px 8px calc(12px + env(safe-area-inset-bottom,0px));}
-:root:root:root:root:root:root .bn span{font-weight:600}}
+}
 /* ===== mobile: topo compacto, KPIs 2x2, linhas de vendas, filtros numa linha ===== */
 .fscroll{display:contents}
 #topacts{display:none}
@@ -1404,6 +1389,7 @@ nav a{padding:8px 12px;white-space:nowrap;background:var(--surface)}
 .bn .bn-ia svg.imag{animation:imglow 2.8s cubic-bezier(.22,1,.36,1) infinite}
 @media (prefers-reduced-motion:reduce){.bn .bn-ia svg.imag{animation:none!important}.im-glass{fill:#ffd84d}.im-rays{opacity:1}}
 /* ===== Sistema de design IMAGINO 3D (vidro escuro): Inter, violeta #7F00FF de ação, ciano secundário, cartões de vidro ===== */
+:root{--violet-300:#B98AFF;--violet-400:#9B4DFF;--violet-500:#7F00FF;--violet-600:#6A00D6;--amber-400:#FBBF24;--rose-500:#F43F5E}
 :root:root:root:root:root:root:root:root:root:root{--bg:#0f172a;--surface:#151e30;--surface-2:rgba(255,255,255,.05);--surface-3:rgba(255,255,255,.10);
   --line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.24);--line-strong:#6b7280;
   --ink:#f1f5f9;--ink-2:#9ca3af;--ink-3:#9ca3af;
@@ -1517,7 +1503,7 @@ html,:root:root:root:root:root:root:root:root:root:root body{color:var(--ink);fo
 :root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg{display:flex;flex-wrap:nowrap;overflow:visible;width:100%;min-width:0;padding:3px;gap:2px;margin:0;box-sizing:border-box}
 :root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg button{flex:1 1 0;min-width:0;min-height:32px;padding:4px 2px;font-size:11px;line-height:1.15;letter-spacing:-.01em;white-space:normal;text-align:center;overflow-wrap:normal;hyphens:none}
 }
-@media (max-width:340px){:root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg button{font-size:10px;padding-inline:1px}}
+@media (max-width:340px){:root:root:root:root:root:root:root:root:root:root .tools .fscroll .seg button{font-size:11px;padding-inline:1px}}
 /* Resumo: cartões de indicador compactos */
 :root:root:root:root:root:root:root:root:root:root .grid>.wd.t-kpi{min-height:0;padding:12px 14px;gap:4px}
 :root:root:root:root:root:root:root:root:root:root .grid>.wd.t-kpi header{min-height:0}
@@ -1646,18 +1632,18 @@ button.pinf-t{padding:0;cursor:zoom-in}
 .plan-top .plan-img .thumb{width:56px;height:56px}}
 
 /* avisos de stock previsto */
-.stk-al{margin:0 0 16px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,#f59e0b 12%,var(--surface));border:1px solid color-mix(in srgb,#f59e0b 35%,transparent);color:var(--ink);font-size:13.5px;line-height:1.45}
-.stk-al.bad{background:color-mix(in srgb,#dc2626 9%,var(--surface));border-color:color-mix(in srgb,#dc2626 32%,transparent)}
+.stk-al{margin:0 0 16px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--amber-400) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--amber-400) 35%,transparent);color:var(--ink);font-size:14px;line-height:1.45}
+.stk-al.bad{background:color-mix(in srgb,var(--rose-500) 9%,var(--surface));border-color:color-mix(in srgb,var(--rose-500) 32%,transparent)}
 .stk-al .stk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .stk-al .stk-h a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
 .stk-al ul{margin:6px 0 0;padding-left:18px}.stk-al li{margin:2px 0}.stk-al p{margin:4px 0 0;color:var(--ink-3)}
-.fl-r{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);margin-top:4px}
-.fl-r b{color:var(--ink-2);font-weight:600}.fl-r.warn b{color:#b45309}.fl-r.bad b{color:#dc2626}
+.fl-r{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);margin-top:4px}
+.fl-r b{color:var(--ink-2);font-weight:600}.fl-r.warn b{color:var(--amber-400)}.fl-r.bad b{color:var(--rose-500)}
 
 /* estado de produção "Em produção" em roxo */
-.tone-prod{background:color-mix(in srgb,#7c3aed 14%,var(--surface,#fff));color:#6d28d9}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tone-prod{background:color-mix(in srgb,#a78bfa 18%,transparent);color:#c4b5fd}}
-[data-theme="dark"] .tone-prod{background:color-mix(in srgb,#a78bfa 18%,transparent);color:#c4b5fd}
+.tone-prod{background:color-mix(in srgb,var(--violet-500) 14%,var(--surface,#fff));color:var(--violet-600)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tone-prod{background:color-mix(in srgb,var(--violet-400) 18%,transparent);color:var(--violet-300)}}
+[data-theme="dark"] .tone-prod{background:color-mix(in srgb,var(--violet-400) 18%,transparent);color:var(--violet-300)}
 
 /* estados dentro da venda com a mesma cor da lista */
 .seg button[data-tone]{display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -1667,15 +1653,15 @@ button.pinf-t{padding:0;cursor:zoom-in}
 .seg button[data-tone=bad]{--tc:var(--bad);--tb:var(--bad-soft)}
 .seg button[data-tone=info]{--tc:var(--info);--tb:var(--info-soft)}
 .seg button[data-tone=mute]{--tc:var(--mute);--tb:var(--mute-soft)}
-.seg button[data-tone=prod]{--tc:#6d28d9;--tb:color-mix(in srgb,#7c3aed 14%,var(--surface,#fff))}
-[data-theme="dark"] .seg button[data-tone=prod]{--tc:#c4b5fd;--tb:color-mix(in srgb,#a78bfa 18%,transparent)}
+.seg button[data-tone=prod]{--tc:var(--violet-600);--tb:color-mix(in srgb,var(--violet-500) 14%,var(--surface,#fff))}
+[data-theme="dark"] .seg button[data-tone=prod]{--tc:var(--violet-300);--tb:color-mix(in srgb,var(--violet-400) 18%,transparent)}
 .seg button[data-tone] .sdot{background:var(--tc)}
 html body .seg button[data-tone][aria-pressed=true]{background:var(--tb)!important;color:var(--tc)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 40%,transparent)!important}
 html body .seg button[data-tone][aria-pressed=true] .sdot{opacity:1}
 
 /* orçamentos guardados: estado em pílula como nas vendas; eliminar separado e com confirmação clara */
 .oq-a{align-items:center;gap:8px}
-.oq-a .pill.oq-st{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;box-sizing:border-box}
+.oq-a .pill.oq-st{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;box-sizing:border-box}
 .oq-a .pill.oq-st select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:inherit;font:inherit;padding:0 14px 0 0;min-height:30px;cursor:pointer;outline:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 5px) 55%,100% 55%;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
 .oq-a .pill.oq-st select option{color:#111;background:#fff}
 .oq-a .pill.oq-st:focus-within{box-shadow:0 0 0 2px var(--accent)}
@@ -1687,11 +1673,42 @@ html body .seg button[data-tone][aria-pressed=true] .sdot{opacity:1}
 :root:root:root:root:root:root:root:root:root:root:root .oq-cf .btn.danger{background:var(--bad);color:#fff;border-color:transparent}
 #sbauth{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;padding:20px;overflow:auto;background:radial-gradient(120% 80% at 20% 0%,#24304a 0%,#151e30 45%,#0b1120 100%)}
 .bk-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Business Manager · ciclo 1 (2026-12-13): prazo de entrega, pesquisa global, nome ligado, compra do rolo — valores do Imagino 3D Design System */
+.due{display:inline-flex;align-items:center;width:max-content;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.due.tone-bad{background:color-mix(in srgb,#F43F5E 16%,transparent);color:#FB7185}
+.due.tone-warn{background:color-mix(in srgb,#FBBF24 14%,transparent);color:#FBBF24}
+.due.tone-mute{background:rgba(255,255,255,.06);color:#9CA3AF}
+td .due{margin-top:0}
+.gsb{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin:-4px 0 0;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#9CA3AF;font:500 14px/20px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;text-align:left;transition:background 120ms cubic-bezier(.22,1,.36,1),border-color 120ms cubic-bezier(.22,1,.36,1)}
+.gsb:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#F1F5F9}
+.gsb:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(155,77,255,.45);border-color:rgba(255,255,255,.24)}
+.gsb svg,.gs-m svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.gsb span{flex:1}
+.gsb kbd{font:500 11px/14px Inter,ui-sans-serif,sans-serif;padding:2px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.14);color:#6B7280}
+.gs-m{display:none}
+@media (max-width:860px){.gsb{display:none}.gs-m{display:grid;place-items:center}}
+.gsd{width:min(640px,100%)}
+.gsd #gs-q{width:100%;min-height:48px;padding:0 16px;border-radius:12px;font-size:16px;box-sizing:border-box}
+.gs-r{margin-top:16px;max-height:min(60vh,520px);overflow:auto;display:flex;flex-direction:column;gap:16px}
+.gs-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font:600 11px/14px Inter,ui-sans-serif,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9CA3AF}
+.gs-h span{letter-spacing:0;text-transform:none;font-weight:500;color:#6B7280}
+.gs-g{display:flex;flex-direction:column;gap:8px}
+.gs-i{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.gs-i .avt{background:rgba(255,255,255,.10);color:#F1F5F9}
+.gs-i .avt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75}
+.gs-hint{margin:0;color:#9CA3AF;font-size:14px;line-height:20px}
+.rnask{margin:16px 0 0;padding:16px;border-radius:16px;border:1px solid color-mix(in srgb,#FBBF24 35%,transparent);background:color-mix(in srgb,#FBBF24 10%,transparent)}
+.rnask p{margin:0 0 12px;font-size:14px;line-height:20px}
+.rnask .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.fcompra{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+.fcompra .chk{white-space:normal}
 </style>
 
 <div class="shell">
   <aside class="side">
     <div class="brand"><img src="img/logo-palavra.png" alt="IMAGINO 3D"><span>Gestor de negócio</span></div>
+    <button type="button" class="gsb" data-act="gsOpen" aria-label="Pesquisar em todo o gestor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Pesquisar</span><kbd>/</kbd></button>
     <nav id="nav" aria-label="Áreas"></nav>
     <div class="status" id="status"></div>
     <div id="topacts"></div>
@@ -1728,6 +1745,7 @@ const mesOf=d=>/^\d{4}-\d{2}/.test(d||'')?String(d).slice(0,7):'Sem data';
 const mesLabel=m=>{if(!/^\d{4}-\d{2}$/.test(m))return m;const d=new Date(+m.slice(0,4),+m.slice(5)-1,1);return d.toLocaleDateString('pt-PT',{month:'short',year:'2-digit'}).replace('.','')};
 const distinct=(rows,k)=>[...new Set(rows.map(r=>r[k]).filter(v=>v!=null&&v!==''))].sort((a,b)=>String(a).localeCompare(String(b),'pt'));
 const IC={
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',
   menu:'<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>',
   users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6M16 5a3.2 3.2 0 0 1 0 6M18 14c1.8.7 3 2.5 3 5"/>',
@@ -1838,7 +1856,7 @@ const ORCDEF={potenciaW:150,eurKwh:0.2,eurHoraTrab:8,falhas:5,mark:30,iva:23,val
 const orcCfg=()=>({...ORCDEF,...(S.config.orc||{})});
 const custoHora=()=>{const o=orcCfg();return num(o.potenciaW)/1000*num(o.eurKwh)};
 const saleTotal=s=>num(s.quantidade)*num(s.pvp);
-function saleMargin(s){const p=S.produtos.find(x=>norm(x.nome)===norm(s.produto));const c=p?prodCost(p):null;return c==null?null:saleTotal(s)-c*(num(s.quantidade)||1)-num(s.portes)}
+function saleMargin(s){const p=S.produtos.find(x=>norm(x.nome)===norm(s.produto));const c=has(s.custoUnit)?num(s.custoUnit):p?prodCost(p):null;return c==null?null:saleTotal(s)-c*(num(s.quantidade)||1)-num(s.portes)}
 const costUnit=c=>num(c.quantidade)?num(c.total)/num(c.quantidade):0;
 function eurKg(){
   const c=cfg(); if(!c.eurKgAuto) return num(c.eurKg);
@@ -1865,7 +1883,7 @@ function totals(){
 
 /* ---------- motor de indicadores ---------- */
 const SRC={
-  vendas:{l:'Vendas',dims:{produto:'Produto',cliente:'Cliente',vendedor:'Vendedor',producao:'Produção',pagamento:'Pagamento',mes:'Mês'},nums:{total:'Valor total (€)',quantidade:'Quantidade',pvp:'PVP unitário (€)',portes:'Portes pagos (€)'}},
+  vendas:{l:'Vendas',dims:{produto:'Produto',cliente:'Cliente',vendedor:'Vendedor',canal:'Canal',producao:'Produção',pagamento:'Pagamento',mes:'Mês'},nums:{total:'Valor total (€)',quantidade:'Quantidade',pvp:'PVP unitário (€)',portes:'Portes pagos (€)'}},
   custos:{l:'Custos de materiais',dims:{produto:'Produto',tipo:'Tipo',loja:'Loja',mes:'Mês'},nums:{total:'Valor total (€)',quantidade:'Quantidade',unitario:'Valor unitário (€)'}},
   produtos:{l:'Produtos',dims:{nome:'Produto',tema:'Categoria',tipo:'Tipo'},nums:{pvp:'PVP (€)',pesoG:'Peso (g)',tempoH:'Tempo (h)',custo:'Custo de produção (€)',margem:'Margem (€)',margemPct:'Margem (%)'}},
   trabalhos:{l:'Trabalhos de produção',dims:{nome:'Nome',tipo:'Tipo',estado:'Estado',cliente:'Cliente'},nums:{}},
@@ -1878,7 +1896,7 @@ const CALCS={none:'Sem cálculo',sub:'A − B',add:'A + B',div:'A ÷ B (em %)',m
 const TIPOS={kpi:'Número',barras:'Barras',rosca:'Rosca',linha:'Linha no tempo',tabela:'Tabela'};
 function rowsOf(src){
   switch(src){
-    case 'vendas':return S.vendas.map(s=>({...s,total:s.pagamento==='Oferta'?0:saleTotal(s),quantidade:num(s.quantidade),pvp:num(s.pvp),portes:num(s.portes),mes:mesOf(s.data),vendedor:s.vendedor||'Sem vendedor',producao:s.producao||'—',pagamento:s.pagamento||'—'}));
+    case 'vendas':return S.vendas.map(s=>({...s,total:s.pagamento==='Oferta'?0:saleTotal(s),quantidade:num(s.quantidade),pvp:num(s.pvp),portes:num(s.portes),mes:mesOf(s.data),vendedor:s.vendedor||'Sem vendedor',canal:s.canal||'Sem canal',producao:s.producao||'—',pagamento:s.pagamento||'—'}));
     case 'custos':return S.custos.map(c=>({...c,total:num(c.total),quantidade:num(c.quantidade),unitario:costUnit(c),mes:mesOf(c.data),tipo:c.tipo||'—',loja:c.loja||'—'}));
     case 'produtos':return S.produtos.map(p=>{const c=prodCost(p),v=num(p.pvp);return {...p,tema:p.tema||'—',tipo:p.tipo||'—',custo:c,margem:c==null?null:v-c,margemPct:c==null||!(v>0)?null:(v-c)/v}});
     case 'orcamentos':return S.orcamentos.map(o=>{const e=o.entrada||{},p=S.produtos.find(x=>x.id===e.produto||norm(x.nome)===norm(e.produto));return {...o,total:num(o.total),estado:o.estado||'Por aceitar',cliente:e.cliente||'—',produto:p?p.nome:(e.produto||'—'),mes:mesOf(o.data)}});
@@ -2062,6 +2080,9 @@ function todoHtml(){
   const it=[],gs=vGroups(),pl=(n,a,b)=>n===1?a:b;
   const pr=gs.filter(g=>g.pag==='Por pagar');
   if(pr.length)it.push({ic:'eur',tone:'warn',t:`${pr.length} ${pl(pr.length,'venda','vendas')} por receber`,s:eur(sum(pr,g=>g.total)),go:'vendas',f:'pagamento',v:'Por pagar'});
+  const pz=gs.map(g=>prazoInfo(g.entrega,g.prod)).filter(Boolean),at=pz.filter(p=>p.n<0).length,px=pz.filter(p=>p.n>=0&&p.n<=3).length;
+  if(at)it.unshift({ic:'clk',tone:'bad',t:`${at} ${pl(at,'venda atrasada','vendas atrasadas')}`,s:'Passou a data de entrega combinada',go:'producao'});
+  if(px)it.splice(at?1:0,0,{ic:'clk',tone:'warn',t:`${px} ${pl(px,'entrega','entregas')} nos próximos 3 dias`,s:'A fila de produção está ordenada por prazo',go:'producao'});
   const pe=gs.filter(g=>g.prod!=='Entregue');
   if(pe.length)it.push({ic:'truck',tone:'info',t:`${pe.length} ${pl(pe.length,'venda','vendas')} por entregar`,s:`${pe.filter(g=>g.prod==='Falta produzir').length} ainda por produzir`,go:'producao'});
   const rs=window.stockRows?window.stockRows().filter(r=>r._estado!=='Em stock'):[];
@@ -2092,9 +2113,20 @@ function vGroups(){
   return [...m.entries()].map(([key,items])=>{
     items.sort((a,b)=>String(a.id).localeCompare(String(b.id)));
     const first=items[0];
-    return {key,items,n:items.length,cliente:first.cliente,data:items.map(x=>x.data||'').sort().pop()||'',total:sum(items,saleTotal),prod:prodAgg(items),pag:pagAgg(items)};
+    return {key,items,n:items.length,cliente:first.cliente,data:items.map(x=>x.data||'').sort().pop()||'',entrega:items.filter(x=>x.producao!=='Entregue'&&x.entrega).map(x=>x.entrega).sort()[0]||'',total:sum(items,saleTotal),prod:prodAgg(items),pag:pagAgg(items)};
   });
 }
+/* prazo de entrega: atrasada, nos próximos 3 dias, ou data combinada */
+const dayDiff=d=>{if(!d)return null;const a=Date.parse(d+'T00:00:00'),b=Date.parse(today()+'T00:00:00');return isNaN(a)?null:Math.round((a-b)/864e5)};
+function prazoInfo(entrega,prod){
+  if(!entrega||prod==='Entregue')return null;const n=dayDiff(entrega);if(n==null)return null;
+  if(n<0)return {t:`Atrasada ${-n} ${-n===1?'dia':'dias'}`,tone:'bad',n};
+  if(n===0)return {t:'Entregar hoje',tone:'warn',n};
+  if(n===1)return {t:'Entregar amanhã',tone:'warn',n};
+  if(n<=3)return {t:`Entregar em ${n} dias`,tone:'warn',n};
+  return {t:`Entregar até ${entrega.slice(8,10)}/${entrega.slice(5,7)}`,tone:'mute',n};
+}
+const prazoTag=p=>p?`<span class="due tone-${p.tone}">${esc(p.t)}</span>`:'';
 function gPill(key,k,list,val){
   const t=TONE[val]||'mute';
   if(!CAN)return `<span class="pill static tone-${t}"><i></i>${esc(val||'—')}</span>`;
@@ -2103,7 +2135,7 @@ function gPill(key,k,list,val){
 function vgModal(key){
   const gr=vGroups().find(x=>x.key===key);if(!gr)return '';
   return `<div class="dlg vgd" role="dialog" aria-labelledby="vgt"><h2 id="vgt">${esc(gr.cliente||'Sem cliente')} <span class="tagc">${gr.n} produtos</span></h2>
-    <div class="sum"><div><small>Total</small><b>${eur(gr.total)}</b></div><div><small>Data</small><b>${esc(gr.data||'—')}</b></div></div>
+    <div class="sum"><div><small>Total</small><b>${eur(gr.total)}</b></div><div><small>Data</small><b>${esc(gr.data||'—')}</b></div><div><small>Entregar até</small><b>${esc(gr.entrega||'—')}</b></div></div>
     <div class="vgst"><div><small>Pagamento</small>${gPill(key,'pagamento',PAG,gr.pag)}</div><div><small>Produção geral</small>${gPill(key,'producao',PROD,gr.prod)}</div></div>
     <div class="vl">${gr.items.map(r=>`<div class="vrow vgl">${pthumb(r)}<div class="vmain"><b>${esc(r.produto||'Sem produto')}</b><small>${nf(num(r.quantidade))} × · <strong>${eur(saleTotal(r))}</strong></small></div><div class="vst">${CAN?`<span class="pill tone-${TONE[r.producao]||'mute'}"><i></i><select data-chg="vgl" data-id="${esc(r.id)}" data-key="${esc(key)}" aria-label="Produção de ${esc(r.produto||'')}">${opts(PROD,r.producao)}</select></span><button class="ibtn" type="button" data-act="edit" data-col="vendas" data-id="${esc(r.id)}" aria-label="Editar ${esc(r.produto||'')}">${ico('edit')}</button>`:`<span class="pill static tone-${TONE[r.producao]||'mute'}"><i></i>${esc(r.producao||'—')}</span>`}</div></div>`).join('')}</div>
     <p class="hint">O estado geral da venda segue os produtos: só fica "Por entregar" quando todos estão por entregar. Ao marcar "Entregue" no estado geral, todos os produtos passam a entregues.</p>
@@ -2116,9 +2148,9 @@ VIEWS.vendas=function(){
   let rows=all.filter(x=>(!f.pagamento||x.pag===f.pagamento)&&(!f.producao||x.prod===f.producao)&&(!q||norm(x.items.map(s=>[s.produto,s.cliente].join(' ')).join(' ')).includes(q)));
   rows=rows.slice().sort((x,y)=>String(y.data||'').localeCompare(String(x.data||''))||String(y.key).localeCompare(String(x.key)));
   const row=gr=>{
-    if(gr.n===1){const r=gr.items[0];return `<div class="vrow ${CAN?'click':''}" ${CAN?`role="button" tabindex="0" data-act="edit" data-col="vendas" data-id="${esc(r.id)}"`:''}>${pthumb(r)}<div class="vmain"><b>${esc(r.cliente||'Sem cliente')}</b><small>${esc(r.produto||'Sem produto')} · <strong>${eur(saleTotal(r))}</strong></small></div><div class="vst">${pillSel('vendas',r.id,'pagamento',PAG,r.pagamento)}${pillSel('vendas',r.id,'producao',PROD,r.producao)}</div></div>`}
+    if(gr.n===1){const r=gr.items[0];return `<div class="vrow ${CAN?'click':''}" ${CAN?`role="button" tabindex="0" data-act="edit" data-col="vendas" data-id="${esc(r.id)}"`:''}>${pthumb(r)}<div class="vmain"><b>${esc(r.cliente||'Sem cliente')}</b><small>${esc(r.produto||'Sem produto')} · <strong>${eur(saleTotal(r))}</strong></small>${prazoTag(prazoInfo(r.entrega,r.producao))}</div><div class="vst">${pillSel('vendas',r.id,'pagamento',PAG,r.pagamento)}${pillSel('vendas',r.id,'producao',PROD,r.producao)}</div></div>`}
     const names=gr.items.map(x=>x.produto||'Sem produto').join(', ');
-    return `<div class="vrow click vg" role="button" tabindex="0" data-act="vgOpen" data-key="${esc(gr.key)}"><span class="vth">${pthumb(gr.items[0])}<i class="vcnt">${gr.n}</i></span><div class="vmain"><b>${esc(gr.cliente||'Sem cliente')} <span class="tagc">${gr.n} produtos</span></b><small>${esc(names)} · <strong>${eur(gr.total)}</strong></small></div><div class="vst">${gPill(gr.key,'pagamento',PAG,gr.pag)}${gPill(gr.key,'producao',PROD,gr.prod)}</div></div>`;
+    return `<div class="vrow click vg" role="button" tabindex="0" data-act="vgOpen" data-key="${esc(gr.key)}"><span class="vth">${pthumb(gr.items[0])}<i class="vcnt">${gr.n}</i></span><div class="vmain"><b>${esc(gr.cliente||'Sem cliente')} <span class="tagc">${gr.n} produtos</span></b><small>${esc(names)} · <strong>${eur(gr.total)}</strong></small>${prazoTag(prazoInfo(gr.entrega,gr.prod))}</div><div class="vst">${gPill(gr.key,'pagamento',PAG,gr.pag)}${gPill(gr.key,'producao',PROD,gr.prod)}</div></div>`;
   };
   return head('Vendas','Toca numa venda para ver os detalhes. Altera o pagamento e a produção diretamente na lista.',addBtn('vendas','Nova venda'))+
     kpis([{l:'Receitas',v:eur(T.rec),s:`${all.length} vendas${T.oferta?' · '+eur(T.oferta)+' em ofertas, fora das receitas':''}`},{l:'Recebido',v:eur(T.pago)},{l:'Por receber',v:eur(T.porPagar)},{l:'Por entregar',v:nf(porEntregar)}],'row1')+
@@ -2201,12 +2233,12 @@ VIEWS.producao=function(){
   if(tab==='fila'){
     const pend=S.vendas.filter(s=>s.producao&&s.producao!=='Entregue');
     const m=new Map();
-    for(const s of pend){const k=norm(s.produto);if(!m.has(k))m.set(k,{produto:s.produto,prod:0,emProd:0,entregar:0,clientes:new Set()});const g=m.get(k),q=num(s.quantidade);
+    for(const s of pend){const k=norm(s.produto);if(!m.has(k))m.set(k,{produto:s.produto,prod:0,emProd:0,entregar:0,prazo:'',clientes:new Set()});const g=m.get(k),q=num(s.quantidade);if(s.entrega&&(!g.prazo||s.entrega<g.prazo))g.prazo=s.entrega;
       if(s.producao==='Falta produzir')g.prod+=q;else if(s.producao==='Em produção')g.emProd+=q;else g.entregar+=q;if(s.cliente)g.clientes.add(s.cliente)}
     const rows=[...m.values()].map(g=>({...g,id:g.produto,cl:[...g.clientes].join(', ')}));
-    const cols=[{k:'imagem',l:'Imagem',cls:'thc',r:pthumb,v:r=>r.produto},{k:'produto',l:'Produto',cls:'name'},{k:'prod',l:'Por produzir',n:1,r:r=>r.prod?`<b>${nf(r.prod)}</b>`:'<span class="ph">0</span>'},{k:'emProd',l:'Em produção',n:1,r:r=>nf(r.emProd)},{k:'entregar',l:'Por entregar',n:1,r:r=>nf(r.entregar)},{k:'cl',l:'Clientes',r:r=>esc(r.cl)}];
+    const cols=[{k:'imagem',l:'Imagem',cls:'thc',r:pthumb,v:r=>r.produto},{k:'produto',l:'Produto',cls:'name'},{k:'_prazo',l:'Prazo',v:r=>r.prazo||null,r:r=>r.prazo?prazoTag(prazoInfo(r.prazo,'')):'<span class="ph">—</span>'},{k:'prod',l:'Por produzir',n:1,r:r=>r.prod?`<b>${nf(r.prod)}</b>`:'<span class="ph">0</span>'},{k:'emProd',l:'Em produção',n:1,r:r=>nf(r.emProd)},{k:'entregar',l:'Por entregar',n:1,r:r=>nf(r.entregar)},{k:'cl',l:'Clientes',r:r=>esc(r.cl)}];
     body=kpis([{l:'Peças por produzir',v:nf(sum(rows,r=>r.prod)),s:'Vendas no estado Falta produzir'},{l:'Em produção',v:nf(sum(rows,r=>r.emProd))},{l:'Por entregar',v:nf(sum(rows,r=>r.entregar)),s:'Já feitas, ainda não entregues'},{l:'Pedidos em aberto',v:nf(pend.length)}])+
-      `<div class="panel">${tbl('fila',cols,rows,{def:{k:'prod',dir:'desc'},emptyT:'Tudo entregue',emptyP:'Não há pedidos em aberto. Os pedidos novos aparecem aqui a partir das Vendas.'})}</div><p class="hint">Esta lista é calculada a partir das Vendas. Para mudar o estado de um pedido, usa a área Vendas.</p>`;
+      `<div class="panel">${tbl('fila',cols,rows,{def:{k:'_prazo',dir:'asc'},emptyT:'Tudo entregue',emptyP:'Não há pedidos em aberto. Os pedidos novos aparecem aqui a partir das Vendas.'})}</div><p class="hint">Esta lista é calculada a partir das Vendas. Para mudar o estado de um pedido, usa a área Vendas.</p>`;
   }else if(tab==='trabalhos'){
     const q=norm(UI.q.trabalhos||''),f=UI.f.trabalhos||{};
     const rows=S.trabalhos.filter(t=>(!f.estado||t.estado===f.estado)&&(!f.tipo||t.tipo===f.tipo)&&(!q||norm([t.nome,t.cliente].join(' ')).includes(q)));
@@ -2237,14 +2269,14 @@ VIEWS.definicoes=function(){
     <div class="fld"><label for="c-e">Custo extra por peça (€)</label><input id="c-e" type="number" min="0" step="0.01" value="${esc(c.extra)}" data-chg="cfg" data-k="extra" ${dis}><span class="hint">Embalagem, argolas, ímanes e outros complementos.</span></div>
   </div><p class="muted" style="margin:12px 0 0">Custo de produção = peso (g) ÷ 1000 × preço do filamento + tempo (h) × energia (${eur(custoHora())}/h) + custo extra. Num produto, o Custo manual substitui este cálculo. O Orçamento usa estes mesmos valores e acrescenta mão de obra, margem de erro e desgaste quando os ligas.</p></div>
   <div class="panel" style="padding:20px"><h3 class="sec-h" style="margin:0 0 12px">Orçamentos</h3><div class="fgrid">
-    ${ni('eurHoraTrab','Mão de obra (€/hora)','0.5')}${ni('falhas','Margem de erro (% do material)','0.5')}${ni('mark','Margem por omissão (%)','1')}${ni('iva','Taxa de IVA (%)','1')}${ni('validade','Validade do orçamento (dias)','1')}
+    ${ni('eurHoraTrab','Mão de obra (€/hora)','0.5')}${ni('falhas','Margem de erro (% do material)','0.5',falhasHint())}${ni('mark','Margem por omissão (%)','1')}${ni('iva','Taxa de IVA (%)','1')}${ni('validade','Validade do orçamento (dias)','1')}
     ${ti('contacto','Contacto no PDF do orçamento','ex.: imagino3d.pt · +351 900 000 000')}${ti('nota','Nota no PDF do orçamento')}</div></div>
   ${expHtml()}${window.bkHtml?bkHtml():''}</div>`;
 };
 
 /* ---------- exportação CSV (Excel em português: separador ; e vírgula decimal) ---------- */
 const EXP={
-  vendas:{l:'Vendas',rows:()=>S.vendas,cols:[['data','Data'],['cliente','Cliente'],['produto','Produto'],['quantidade','Quantidade',1],['pvp','PVP unitário (€)',1],['_t','Total (€)',1,r=>saleTotal(r)],['portes','Portes pagos (€)',1],['pagamento','Pagamento'],['producao','Produção'],['vendedor','Vendedor'],['pedido','Pedido']]},
+  vendas:{l:'Vendas',rows:()=>S.vendas,cols:[['data','Data'],['cliente','Cliente'],['produto','Produto'],['quantidade','Quantidade',1],['pvp','PVP unitário (€)',1],['_t','Total (€)',1,r=>saleTotal(r)],['portes','Portes pagos (€)',1],['pagamento','Pagamento'],['producao','Produção'],['vendedor','Vendedor'],['canal','Canal'],['entrega','Entregar até'],['custoUnit','Custo unitário na venda (€)',1],['pedido','Pedido']]},
   custos:{l:'Compras',rows:()=>S.custos,cols:[['data','Data'],['produto','Material'],['tipo','Tipo'],['loja','Loja'],['quantidade','Quantidade',1],['unitario','Valor unitário (€)',1],['total','Total (€)',1]]},
   clientes:{l:'Clientes',rows:()=>S.clientes,cols:[['nome','Nome'],['telefone','Telefone'],['email','Email'],['nif','NIF'],['_d','Envio',0,r=>window.destName?window.destName(r.destino):r.destino],['morada','Morada'],['notas','Notas']]},
   produtos:{l:'Produtos',rows:()=>S.produtos,cols:[['nome','Nome'],['tema','Categoria'],['tipo','Tipo'],['etiquetas','Etiquetas'],['pvp','PVP (€)',1],['pesoG','Peso (g)',1],['tempoH','Tempo (h)',1],['_c','Custo de produção (€)',1,r=>{const c=prodCost(r);return c==null?'':Math.round(c*100)/100}]]}
@@ -2268,6 +2300,7 @@ const names=(col,k)=>distinct(S[col],k);
 const TIPOS_PROD=['Decoração','Base/suporte','Porta-velas','Porta-chaves','Utilitário','Brinquedo','Presente personalizado'];
 const tagsOf=p=>String(p.etiquetas||'').split(',').map(x=>x.trim()).filter(Boolean);
 const allTags=()=>[...new Set(S.produtos.flatMap(tagsOf))].sort((a,b)=>a.localeCompare(b,'pt'));
+const CANAIS=['Encomenda direta','Feira','Instagram','Facebook','Loja online','Loja física'];
 const SCHEMA={
   vendas:{t:'venda',g6:1,fields:[
     {k:'produto',l:'Produto',t:'text',req:1,full:1,list:()=>[...new Set([...names('produtos','nome'),...names('vendas','produto')])]},
@@ -2275,7 +2308,8 @@ const SCHEMA={
     {k:'vendedor',l:'Vendedor',t:'text',full:1,list:()=>[...new Set([...((window.AUTH&&AUTH.st.users)||[]).map(u=>u.nome||u.user),...names('vendas','vendedor')])],def:()=>{const m=window.AUTH&&AUTH.st&&AUTH.st.me;return m?(m.nome||m.user):''}},
     {k:'quantidade',l:'Quantidade',t:'number',def:1,step:1,w:2},{k:'pvp',l:'PVP unit. (€)',t:'number',step:.01,w:2},{k:'portes',l:'Portes pagos (€)',t:'number',step:.01,w:2,hint:'Pagos por ti. Descontam na margem.',tip:'Se cobras o envio ao cliente, soma-o ao PVP.'},
     {k:'producao',l:'Produção',t:'select',opts:PROD,def:'Falta produzir',full:1},{k:'pagamento',l:'Pagamento',t:'select',opts:PAG,def:'Por pagar',full:1},
-    {k:'data',l:'Data',t:'date',def:()=>today()}]},
+    {k:'data',l:'Data',t:'date',def:()=>today()},{k:'entrega',l:'Entregar até',t:'date',hint:'Opcional. O Resumo avisa quando a data se aproxima.'},
+    {k:'canal',l:'Canal de venda',t:'select',full:1,kv:()=>[...new Set([...CANAIS,...names('vendas','canal')])].map(c=>[c,c])}]},
   custos:{t:'compra',fields:[
     {k:'produto',l:'Material / custo',t:'text',req:1,full:1,list:()=>names('custos','produto')},
     {k:'tipo',l:'Tipo',t:'text',list:()=>names('custos','tipo').concat(['Filamentos','Acessórios','Complementos','Anuncios'].filter(x=>!names('custos','tipo').includes(x)))},
@@ -2321,7 +2355,7 @@ function saleProd(s){
 }
 function saleSummary(s){
   const m=saleMargin(s),ped=s.pedido?S.vendas.filter(x=>x.pedido===s.pedido&&x.id!==s.id):[];
-  return `<div class="sum"><div><small>Total</small><b>${eur(saleTotal(s))}</b></div><div><small>Margem</small><b style="color:var(${m!=null&&m<0?'--bad':'--good'})">${m==null?'—':eur(m)}</b></div><div><small>Data</small><b>${esc(s.data||'—')}</b></div></div>${ped.length?`<div class="sped"><small>Mesma venda</small>${ped.map(x=>`<button type="button" class="chipb" data-act="edit" data-col="vendas" data-id="${esc(x.id)}">${esc(x.produto)} × ${nf(num(x.quantidade))}</button>`).join('')}</div>`:''}`;
+  return `<div class="sum"><div><small>Total</small><b>${eur(saleTotal(s))}</b></div><div><small>Margem${has(s.custoUnit)?'':' (custo atual)'}</small><b style="color:var(${m!=null&&m<0?'--bad':'--good'})">${m==null?'—':eur(m)}</b></div><div><small>Data</small><b>${esc(s.data||'—')}</b></div></div>${ped.length?`<div class="sped"><small>Mesma venda</small>${ped.map(x=>`<button type="button" class="chipb" data-act="edit" data-col="vendas" data-id="${esc(x.id)}">${esc(x.produto)} × ${nf(num(x.quantidade))}</button>`).join('')}</div>`:''}`;
 }
 let FORM=null;
 function openForm(col,id){
@@ -2329,7 +2363,7 @@ function openForm(col,id){
   FORM={col,id:it?it.id:null,anexos:it&&it.anexos?JSON.parse(JSON.stringify(it.anexos)):[],confirm:false,imgId:it?it.imagem||null:null,imgUrl:null,uploaded:[],saved:false,cores:it&&it.cores?JSON.parse(JSON.stringify(it.cores)):[],cfg:it&&it.config?JSON.parse(JSON.stringify(it.config)):null,cfgUrl:it?it.perfil||'':'',cfgCands:null};
   const vals={};sc.fields.forEach(f=>{vals[f.k]=it?it[f.k]:(typeof f.def==='function'?f.def():f.def)});
   if(col==='custos'&&it&&!has(it.unitario)&&num(it.quantidade)>0&&has(it.total))vals.unitario=Math.round(num(it.total)/num(it.quantidade)*10000)/10000;
-  showModal(`<form class="dlg" data-form="record" aria-labelledby="dt"><h2 id="dt">${it?'Editar':(['produto','trabalho','rolo','consumo'].includes(sc.t)?'Novo':'Nova')} ${sc.t}</h2>${col==='produtos'?imgBlock()+(window.impHtml?window.impHtml():''):''}${col==='vendas'&&it?saleProd(it)+saleSummary(it):''}<div class="fgrid ${sc.g6?'g6':''}">${sc.fields.map(f=>fieldHtml(f,vals[f.k])).join('')}</div>${col==='filamentos'&&window.fcfgHtml?window.fcfgHtml():''}${col==='vendas'&&!it&&window.vitensHtml?window.vitensHtml():''}${window.anxHtml?window.anxHtml():''}
+  showModal(`<form class="dlg" data-form="record" aria-labelledby="dt"><h2 id="dt">${it?'Editar':(['produto','trabalho','rolo','consumo'].includes(sc.t)?'Novo':'Nova')} ${sc.t}</h2>${col==='produtos'?imgBlock()+(window.impHtml?window.impHtml():''):''}${col==='vendas'&&it?saleProd(it)+saleSummary(it):''}<div class="fgrid ${sc.g6?'g6':''}">${sc.fields.map(f=>fieldHtml(f,vals[f.k])).join('')}</div>${col==='filamentos'&&window.fcfgHtml?window.fcfgHtml():''}${col==='filamentos'&&!it?'<div class="fcompra"><label class="chk"><input type="checkbox" name="_compra" checked> Registar também como compra em Materiais</label><span class="hint">Cria a compra com o custo do rolo, para o total gasto e a margem ficarem certos sem registar duas vezes.</span></div>':''}${col==='vendas'&&!it&&window.vitensHtml?window.vitensHtml():''}${window.anxHtml?window.anxHtml():''}
     <div class="dfoot"><div>${it?`<button class="btn danger" type="button" data-act="delRec">Eliminar</button>`:''}</div><div class="row"><button class="btn" type="button" data-act="closeModal">Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></div></form>`);
   if(!matchMedia('(max-width:860px)').matches)setTimeout(()=>$('#modal input,#modal select')?.focus(),30);
 }
@@ -2345,9 +2379,17 @@ async function submitRecord(form){
   if(FORM.col==='filamentos'){o.config=FORM.cfg||null;o.perfil=FORM.cfgUrl||null}
   if(FORM.col==='produtos'){o.imagem=FORM.imgId||null;o.cores=FORM.cores&&FORM.cores.length?FORM.cores:null;if(!o.descricao&&window.genDesc)o.descricao=window.genDesc(o)||null}
   let extra=[];if(FORM.col==='vendas'&&!FORM.id&&window.vitensRecords){extra=window.vitensRecords(o);if(extra===null)return}
+  let rnL=null;
+  if(FORM.id&&(FORM.col==='produtos'||FORM.col==='clientes')&&base.nome&&o.nome&&norm(base.nome)!==norm(o.nome)){
+    const L=renameLinks(FORM.col,base.nome);
+    if(L.total){if(FORM.rn==null){rnAsk(form,base.nome,o.nome,L);return}if(FORM.rn==='yes')rnL=L}
+  }
+  const compra=FORM.col==='filamentos'&&!FORM.id&&form.elements._compra&&form.elements._compra.checked;
   const ok=await save(FORM.col,o);
+  if(ok&&rnL){const n=await renameApply(rnL,FORM.col,base.nome,o.nome);toast(`Nome atualizado em ${n} ${n===1?'registo ligado':'registos ligados'}`)}
+  if(ok&&compra&&has(o.custo)){const ok2=await save('custos',{id:uid(),produto:[o.descricao,o.cor].filter(Boolean).join(' '),tipo:'Filamentos',loja:o.marca||null,quantidade:1,unitario:num(o.custo),total:num(o.custo),data:o.data||today(),rolo:o.id});if(ok2)toast('Rolo e compra guardados')}
   if(ok&&extra.length){for(const r of extra)await save('vendas',r);toast('Venda com '+(extra.length+1)+' produtos guardada')}
-  if(ok){FORM.saved=true;if(ASSETS&&base.anexos)base.anexos.filter(x=>!(FORM.anexos||[]).some(y=>y.id===x.id)).forEach(x=>ASSETS.delete(x.id).catch(()=>{}));if(FORM.col==='produtos'){if(ASSETS&&prevImg&&prevImg!==FORM.imgId)ASSETS.delete(prevImg).catch(()=>{})}closeModal();if(!extra.length)toast('Guardado')}
+  if(ok){FORM.saved=true;if(ASSETS&&base.anexos)base.anexos.filter(x=>!(FORM.anexos||[]).some(y=>y.id===x.id)).forEach(x=>ASSETS.delete(x.id).catch(()=>{}));if(FORM.col==='produtos'){if(ASSETS&&prevImg&&prevImg!==FORM.imgId)ASSETS.delete(prevImg).catch(()=>{})}closeModal();if(!extra.length&&!rnL&&!compra)toast('Guardado')}
 }
 
 /* ---------- editor de indicadores ---------- */
@@ -3897,7 +3939,7 @@ async function acceptOrc(id){
   const nome=(pr?pr.nome:(o.nome||'')).trim()||'Orçamento '+(s.data||'');
   const r=calc(o,P());
   const pvp=Math.round((r.liq+r.portes)/r.q*(o.ivaOn?1+num(o.iva)/100:1)*100)/100;
-  const ok=await save('vendas',{id:uid(),produto:nome,cliente:(o.cliente||'').trim()||null,quantidade:r.q,pvp,portes:null,producao:'Falta produzir',pagamento:'Por pagar',data:today(),filamento:o.mats&&o.mats[0]?o.mats[0].rolo||null:null});
+  const ok=await save('vendas',{id:uid(),produto:nome,cliente:(o.cliente||'').trim()||null,quantidade:r.q,pvp,portes:null,custoUnit:Math.round(r.custo*10000)/10000,producao:'Falta produzir',pagamento:'Por pagar',data:today(),filamento:o.mats&&o.mats[0]?o.mats[0].rolo||null:null});
   if(!ok){toast('Não foi possível criar a venda deste orçamento');return}
   await del('orcamentos',id,true);
   if(UI.orc&&UI.orc.id===id)UI.orc={...NEW()};
@@ -4106,7 +4148,7 @@ window.vitensRecords=function(o){
   const v=FORM.vitens||[];if(!v.length)return [];
   for(const r of v){if(!String(r.produto).trim()){toast('Há um produto por preencher na venda');$('#cb-vi'+r.n)?.focus();return null}}
   o.pedido=o.pedido||uid();
-  return v.map(r=>{const p=K().pByName(r.produto);return {id:uid(),pedido:o.pedido,produto:String(r.produto).trim(),cliente:o.cliente||null,vendedor:o.vendedor||null,quantidade:Math.max(1,Number(r.quantidade)||1),pvp:r.pvp===''?(p&&has(p.pvp)?num(p.pvp):null):Number(String(r.pvp).replace(',','.')),producao:o.producao||null,pagamento:o.pagamento||null,data:o.data||null,filamento:(p&&p.filamento)||null}});
+  return v.map(r=>{const p=K().pByName(r.produto);return {id:uid(),pedido:o.pedido,produto:String(r.produto).trim(),cliente:o.cliente||null,vendedor:o.vendedor||null,quantidade:Math.max(1,Number(r.quantidade)||1),pvp:r.pvp===''?(p&&has(p.pvp)?num(p.pvp):null):Number(String(r.pvp).replace(',','.')),producao:o.producao||null,pagamento:o.pagamento||null,data:o.data||null,entrega:o.entrega||null,canal:o.canal||null,filamento:(p&&p.filamento)||null}});
 };
 /* descrições em falta no portefólio */
 Object.assign(ACT,{
@@ -4766,7 +4808,7 @@ function render(){
   setH($('#nav'),navGroups(NV,([k,l,i])=>`<a href="#${k}" ${UI.view===k?'aria-current="page"':''}>${ico(i)}<span>${l}</span></a>`));
   {const main=['dashboards','vendas','orcamento'],it=k=>NV.find(x=>x[0]===k);
    setH($('#bnav'),`<div class="bn">${(()=>{const lk=([k,l,i])=>`<a href="#${k}" ${UI.view===k?'aria-current="page"':''}>${ico(i)}<span>${l}</span></a>`,m=main.map(it).filter(Boolean);return m.slice(0,2).map(lk).join('')+`<button type="button" class="bn-ia" data-act="agOpen" aria-label="Abrir o Imaginário, assistente">${window.AV?window.AV('b'):''}<span>Imaginário</span></button>`+m.slice(2).map(lk).join('')})()}<button type="button" data-act="bmore" aria-expanded="${!!UI.more}" ${!main.includes(UI.view)?'aria-current="page"':''}>${ico('menu')}<span>Mais</span></button></div>${UI.more?`<div class="bsheet" role="dialog" aria-label="Todas as áreas">${(()=>{const rest=NV.filter(x=>!main.includes(x[0])),gs=[...new Set(rest.map(x=>x[3]))];return gs.map(g=>`${g?`<span class="nav-g">${esc(g)}</span>`:''}<div class="bgrid">${rest.filter(x=>x[3]===g).map(([k,l,i])=>`<a href="#${k}" ${UI.view===k?'aria-current="page"':''}>${ico(i)}<span>${l}</span></a>`).join('')}</div>`).join('')})()}${window.AUTH?AUTH.sheetHtml():''}</div><div class="bscrim"></div>`:''}`)}
-  setH($('#topacts'),window.NT?NT.bell():'');
+  setH($('#topacts'),`<button type="button" class="ibtn gs-m" data-act="gsOpen" aria-label="Pesquisar em todo o gestor">${ico('search')}</button>`+(window.NT?NT.bell():''));
   const st=$('#status');
   st.className='status'+(DB&&!TIMEOUT||LIVE?'':' off');
   {const pq=window.SBPENDING?SBPENDING():0;if(!navigator.onLine||pq)st.className='status off';st.innerHTML=DB?(!navigator.onLine?'<i></i>Sem rede'+(pq?' · '+pq+' alteraç'+(pq>1?'ões':'ão')+' por enviar':' · a mostrar a cópia local'):pq?'<i></i>A enviar '+pq+' alteraç'+(pq>1?'ões':'ão')+'…':LIVE?'<i></i>Dados sincronizados':'<i></i>A ligar à base de dados…'):'<i></i>A abrir…';}
@@ -4784,6 +4826,102 @@ function render(){
   if(id&&!inModal){const el=document.getElementById(id);if(el&&el!==act){el.focus();try{el.setSelectionRange(ss,ss)}catch(e){}}}
 }
 document.title='Imagino 3D Gestor';
+
+/* ---------- Business Manager · ciclo 1 (2026-12-13): nomes ligados, taxa de falhas, custo na venda, pesquisa global ---------- */
+/* registos que guardam o nome de um produto ou cliente */
+function renameLinks(col,old){
+  const k=norm(old),L={vendas:[],orcamentos:[],trabalhos:[]};
+  if(col==='produtos'){
+    L.vendas=S.vendas.filter(v=>norm(v.produto)===k);
+    L.orcamentos=S.orcamentos.filter(o=>{const e=o.entrada||{};return norm(e.produto)===k||norm(e.nome)===k});
+  }else{
+    L.vendas=S.vendas.filter(v=>norm(v.cliente)===k);
+    L.orcamentos=S.orcamentos.filter(o=>norm((o.entrada||{}).cliente)===k);
+    L.trabalhos=S.trabalhos.filter(t=>norm(t.cliente)===k);
+  }
+  L.total=L.vendas.length+L.orcamentos.length+L.trabalhos.length;return L;
+}
+let RN_BUSY=false;
+async function renameApply(L,col,old,nv){
+  const k=norm(old);let n=0;const f=col==='produtos'?'produto':'cliente';RN_BUSY=true;try{
+  for(const v of L.vendas)if(await save('vendas',{...v,[f]:nv}))n++;
+  for(const o of L.orcamentos){const e={...(o.entrada||{})};if(col==='produtos'){if(norm(e.produto)===k)e.produto=nv;if(norm(e.nome)===k)e.nome=nv}else e.cliente=nv;if(await save('orcamentos',{...o,entrada:e}))n++}
+  for(const t of L.trabalhos)if(await save('trabalhos',{...t,cliente:nv}))n++;
+  }finally{RN_BUSY=false}
+  return n;
+}
+function rnAsk(form,old,nv,L){
+  const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+  const parts=[L.vendas.length?pl(L.vendas.length,'venda','vendas'):'',L.orcamentos.length?pl(L.orcamentos.length,'orçamento','orçamentos'):'',L.trabalhos.length?pl(L.trabalhos.length,'projeto','projetos'):''].filter(Boolean);
+  const lst=parts.length>1?parts.slice(0,-1).join(', ')+' e '+parts.at(-1):parts[0];
+  form.querySelector('.rnask')?.remove();
+  form.querySelector('.dfoot').insertAdjacentHTML('beforebegin',`<div class="rnask" role="alert"><p><b>Mudaste o nome de «${esc(old)}» para «${esc(nv)}».</b> Há ${lst} com o nome antigo. Atualizar também?</p><div class="row"><button class="btn" type="button" data-act="rnNo">Só este registo</button><button class="btn pri" type="button" data-act="rnYes">Atualizar tudo</button></div></div>`);
+  form.querySelector('[data-act=rnYes]').focus();
+}
+Object.assign(ACT,{
+  rnYes(){if(!FORM)return;FORM.rn='yes';$('#modal form[data-form=record]')?.requestSubmit()},
+  rnNo(){if(!FORM)return;FORM.rn='no';$('#modal form[data-form=record]')?.requestSubmit()}
+});
+/* taxa real de falhas: gramas perdidas em falhas ÷ gramas das vendas produzidas, últimos 90 dias */
+function taxaFalhas(dias){
+  dias=dias||90;const lim=new Date(Date.now()-dias*864e5).toISOString().slice(0,10);let falha=0,base=0;
+  for(const c of S.consumos)if((c.data||'')>=lim&&c.motivo==='Falha de impressão')falha+=num(c.gramas);
+  for(const s of S.vendas){if(!['Em produção','Por entregar','Entregue'].includes(s.producao)||(s.data||'')<lim)continue;const p=S.produtos.find(x=>norm(x.nome)===norm(s.produto));const g=has(s.pesoG)?num(s.pesoG):p&&has(p.pesoG)?num(p.pesoG):0;base+=g*(num(s.quantidade)||1)}
+  return {falha,base,pct:base>0?falha/base*100:null};
+}
+function falhasHint(){const t=taxaFalhas(90);
+  if(t.pct==null)return 'Ainda sem vendas produzidas nos últimos 90 dias para calcular a taxa real.';
+  return `Real nos últimos 90 dias: <b>${nf(Math.round(t.pct*10)/10)}%</b> (${nf(t.falha)} g de falhas em ${nf(t.base)} g produzidos).`;}
+/* custo unitário fixado quando a venda é criada (ou quando muda de produto); as vendas antigas não são tocadas */
+{const _svv=save;
+save=async function(col,obj){
+  if(col==='vendas'&&obj&&!RN_BUSY){
+    const prev=S.vendas.find(x=>x.id===obj.id);
+    if((!prev&&!has(obj.custoUnit))||(prev&&norm(prev.produto)!==norm(obj.produto))){
+      const p=S.produtos.find(x=>norm(x.nome)===norm(obj.produto)),c=p?prodCost(p):null;
+      obj={...obj,custoUnit:c==null?null:Math.round(c*10000)/10000};
+    }
+  }
+  return _svv.apply(this,[col,obj,...[].slice.call(arguments,2)]);
+};}
+/* pesquisa global */
+const GS_MAX=5;
+function gsResults(q){
+  q=norm(q||'').trim();
+  if(q.length<2)return '<p class="gs-hint">Escreve pelo menos 2 letras. Procura em clientes, produtos, vendas e orçamentos.</p>';
+  const has_=(...xs)=>norm(xs.filter(Boolean).join(' ')).includes(q);
+  const grp=[];
+  const cl=S.clientes.filter(c=>has_(c.nome,c.email,c.telefone,c.nif));
+  if(cl.length)grp.push(['Clientes',cl.length,cl.slice(0,GS_MAX).map(c=>[`data-k="cli" data-id="${esc(c.id)}"`,`<span class="avt" aria-hidden="true">${esc((c.nome||'?').trim().charAt(0).toUpperCase())}</span>`,c.nome||'Sem nome',[c.telefone,c.email].filter(Boolean).join(' · ')])]);
+  const pr=S.produtos.filter(p=>has_(p.nome,p.tema,p.tipo,p.etiquetas));
+  if(pr.length)grp.push(['Produtos',pr.length,pr.slice(0,GS_MAX).map(p=>[`data-k="prod" data-id="${esc(p.id)}"`,pthumb({produto:p.nome}),p.nome,[p.tema,p.tipo,has(p.pvp)?eur(num(p.pvp)):''].filter(Boolean).join(' · ')])]);
+  const vg=vGroups().filter(g=>has_(g.cliente,...g.items.map(x=>x.produto),g.data)).sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
+  if(vg.length)grp.push(['Vendas',vg.length,vg.slice(0,GS_MAX).map(g=>[g.n===1?`data-k="venda" data-id="${esc(g.items[0].id)}"`:`data-k="vg" data-id="${esc(g.key)}"`,pthumb(g.items[0]),`${g.cliente||'Sem cliente'}`,[g.items.map(x=>x.produto).join(', '),eur(g.total),g.data].filter(Boolean).join(' · ')])]);
+  const oq=S.orcamentos.filter(o=>{const e=o.entrada||{};const p=S.produtos.find(x=>x.id===e.produto);return has_(e.cliente,e.nome,p?p.nome:e.produto,o.estado)}).sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
+  if(oq.length)grp.push(['Orçamentos',oq.length,oq.slice(0,GS_MAX).map(o=>{const e=o.entrada||{},p=S.produtos.find(x=>x.id===e.produto);return [`data-k="orc" data-id="${esc(o.id)}"`,`<span class="avt" aria-hidden="true">${ico('calc')}</span>`,(p?p.nome:e.nome||e.produto)||'Orçamento',[e.cliente,eur(num(o.total)),o.estado||'Por aceitar',o.data].filter(Boolean).join(' · ')]})]);
+  if(!grp.length)return '<p class="gs-hint">Sem resultados. Experimenta outro nome, email ou produto.</p>';
+  return grp.map(([t,n,its])=>`<section class="gs-g"><h3 class="gs-h">${t}<span>${n>GS_MAX?`${GS_MAX} de ${n}`:n}</span></h3>${its.map(([a,th,b,sm])=>`<button type="button" class="vrow gs-i" data-act="gsGo" ${a}>${th}<span class="vmain"><b>${esc(b)}</b>${sm?`<small>${esc(sm)}</small>`:''}</span></button>`).join('')}</section>`).join('');
+}
+function gsOpen(){
+  showModal(`<div class="dlg gsd"><h2 id="gst">Pesquisar</h2><input id="gs-q" type="search" data-inp="gs" placeholder="Cliente, produto, venda ou orçamento…" autocomplete="off" aria-label="Pesquisar em todo o gestor" aria-controls="gs-r"><div id="gs-r" class="gs-r" aria-live="polite">${gsResults('')}</div></div>`);
+  $('#modal .dlg').setAttribute('aria-labelledby','gst');setTimeout(()=>$('#gs-q')?.focus(),20);
+}
+Object.assign(INP,{gs(t){const r=$('#gs-r');if(r)r.innerHTML=gsResults(t.value)}});
+Object.assign(ACT,{
+  gsOpen,
+  gsGo(t){const k=t.dataset.k,id=t.dataset.id;closeModal();
+    const go=(v,f)=>{if(UI.view!==v)location.hash='#'+v;setTimeout(f,60)};
+    if(k==='cli')go('clientes',()=>ACT.cliOpen({dataset:{id}}));
+    else if(k==='prod')go('portefolio',()=>openForm('produtos',id));
+    else if(k==='venda')go('vendas',()=>openForm('vendas',id));
+    else if(k==='vg')go('vendas',()=>ACT.vgOpen({dataset:{key:id}}));
+    else if(k==='orc')go('orcamento',()=>ACT.orcView({dataset:{id}}));
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(!$('#modal').hidden||e.defaultPrevented)return;const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){if(window.AUTH&&AUTH.gate&&!$('#auth').hidden)return;e.preventDefault();gsOpen()}
+});
 
 /* ---------- arranque ---------- */
 async function init(){
