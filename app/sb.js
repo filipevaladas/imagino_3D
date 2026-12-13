@@ -220,12 +220,75 @@
 
   const USER = { id: async () => (SESSION && SESSION.user.id) || null, can: async () => true, email: () => (SESSION && SESSION.user.email) || '' };
 
+  /* ---------- assistente Imaginário e leituras da web (função "imaginario" no Supabase) ---------- */
+  const fail = (code, message, text) => Object.assign(new Error(message), { code, text });
+  async function callFn(payload, signal) {
+    if (!navigator.onLine) throw fail('offline', 'Sem rede. Tenta quando tiveres ligação.');
+    const { data } = await sb.auth.getSession();
+    const tok = data && data.session && data.session.access_token;
+    if (!tok) throw fail('session_expired', 'A sessão expirou.');
+    let r;
+    try {
+      r = await fetch(CFG.url + '/functions/v1/imaginario', {
+        method: 'POST', signal,
+        headers: { 'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + tok },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) { if (e && e.name === 'AbortError') throw fail('cancelled', 'Interrompido.'); throw fail('offline', 'Sem ligação ao servidor.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const code = j.code || (r.status === 429 ? 'rate_limited' : r.status === 401 ? 'session_expired' : r.status === 404 ? 'tools_unavailable' : 'erro');
+      throw fail(code, j.erro || j.error || ('Erro ' + r.status));
+    }
+    return j;
+  }
+  const toB64 = b => new Promise((ok, ko) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = ko; f.readAsDataURL(b); });
+  const EFF = { quick: 'low', default: 'medium', complex: 'high' };
+  async function SAMPLE(input, opts = {}) {
+    const msgs = typeof input === 'string' ? [{ role: 'user', content: input }] : input.map(m => ({ role: m.role, content: m.content }));
+    if (opts.images && opts.images.length) {
+      const last = msgs[msgs.length - 1], blocks = [];
+      for (const b of opts.images.slice(0, 4)) blocks.push({ type: 'image', source: { type: 'base64', media_type: b.type || 'image/jpeg', data: await toB64(b) } });
+      blocks.push({ type: 'text', text: typeof last.content === 'string' ? last.content : JSON.stringify(last.content) });
+      msgs[msgs.length - 1] = { role: 'user', content: blocks };
+    }
+    const tdefs = opts.tools || [];
+    const tools = tdefs.map(t => ({ name: t.name, description: t.description || '', input_schema: t.inputSchema || { type: 'object', properties: {} } }));
+    let text = '';
+    for (let i = 0; i < 15; i++) {
+      if (opts.signal && opts.signal.aborted) throw fail('cancelled', 'Interrompido.', text);
+      const r = await callFn({ tipo: 'claude', messages: msgs, tools, effort: EFF[opts.modelTier] || 'medium' }, opts.signal);
+      const t = (r.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+      if (t) { text = text ? text + '\n\n' + t : t; if (opts.onText) opts.onText({ text, delta: t }); }
+      if (r.stop_reason === 'refusal') throw fail('refused', 'O pedido não pôde ser respondido.', text);
+      if (r.stop_reason !== 'tool_use') return { text, truncated: r.stop_reason === 'max_tokens' };
+      msgs.push({ role: 'assistant', content: r.content });      // devolvido sem alterações (inclui o raciocínio)
+      const results = [];
+      for (const b of r.content.filter(x => x.type === 'tool_use')) {
+        const tool = tdefs.find(x => x.name === b.name);
+        try {
+          if (!tool) throw new Error('Ferramenta desconhecida: ' + b.name);
+          const out = await tool.execute(b.input || {}, { signal: opts.signal });
+          results.push({ type: 'tool_result', tool_use_id: b.id, content: typeof out === 'string' ? out : JSON.stringify(out === undefined ? 'ok' : out) });
+        } catch (e) { results.push({ type: 'tool_result', tool_use_id: b.id, is_error: true, content: String((e && e.message) || e) }); }
+      }
+      msgs.push({ role: 'user', content: results });
+    }
+    return { text, truncated: true };
+  }
+  SAMPLE.limits = async () => ({ tools: true, images: { maxCount: 4 } });
+  SAMPLE.json = async (prompt, opts = {}) => {
+    const r = await SAMPLE(String(prompt) + '\n\nResponde apenas com JSON válido, sem texto antes nem depois.', opts);
+    const m = r.text.match(/[\[{][\s\S]*[\]}]/);
+    try { return JSON.parse(m ? m[0] : r.text); } catch (e) { throw fail('bad_json', 'Resposta sem JSON válido.', r.text); }
+  };
+  const MCP = { callTool: async (_server, _tool, args) => callFn({ tipo: 'firecrawl', args }) };
+
   /* O gestor pede as capacidades através de claude.use(nome). */
   window.claude = {
     use: async name => {
-      if (name === 'mcp' || name === 'sample') return null;   // funções que só existem dentro do Claude
       await READY;
-      return { db: DB, assets: ASSETS, user: USER, downloads: DOWNLOADS }[name] || null;
+      return { db: DB, assets: ASSETS, user: USER, downloads: DOWNLOADS, sample: SAMPLE, mcp: MCP }[name] || null;
     }
   };
 })();

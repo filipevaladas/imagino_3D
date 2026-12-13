@@ -1,6 +1,6 @@
 // Service worker: guarda a app em cache para abrir rápido e funcionar sem rede.
 // Os dados não passam por aqui: vivem no Supabase, com cópia local no dispositivo.
-const VERSAO = 'gestor-v1';
+const VERSAO = 'gestor-v2';
 const BASE = ['./', './index.html', './manifest.webmanifest', './vendor/supabase.js', './app/sb.js', './app/extra.js',
   './img/logo-palavra.png', './img/logo-emblema.png', './img/logo-linha.png', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {

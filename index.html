@@ -1686,7 +1686,6 @@ html body .seg button[data-tone][aria-pressed=true] .sdot{opacity:1}
 .oq-cf{display:inline-flex;gap:6px}
 :root:root:root:root:root:root:root:root:root:root:root .oq-cf .btn.danger{background:var(--bad);color:#fff;border-color:transparent}
 #sbauth{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;padding:20px;overflow:auto;background:radial-gradient(120% 80% at 20% 0%,#24304a 0%,#151e30 45%,#0b1120 100%)}
-.bn-ia{display:none!important}
 .bk-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </style>
 
@@ -3280,9 +3279,9 @@ async function fpLoad(url){
   const pn=parseFloat(String(c.pesoNominal||'').replace(',','.'));if(pn>0&&(!fval('pesoG')||fval('pesoG')==='1000'))fset('pesoG',String(pn));
   fmsg(FORM.cfgCands&&FORM.cfgCands.length>1?'Configurações carregadas. Confirma a cor: se não for esta, escolhe outra na lista.':'Configurações carregadas.');fref();
 }
-const errMsg=e=>{const c=e&&e.code;return c==='nomcp'?'Esta função precisa do conector Firecrawl, que só está disponível com a sessão aberta no Claude.'
-  :c==='server_not_connected'||c==='selection_required'?'Liga o conector Firecrawl em Definições › Conectores do Claude e tenta outra vez.'
-  :c==='needs_reauth'?'O conector Firecrawl precisa de ser autenticado outra vez em Definições › Conectores do Claude.'
+const errMsg=e=>{const c=e&&e.code;return c==='nomcp'?'Esta função precisa de rede e da função imaginario no Supabase.'
+  :c==='server_not_connected'||c==='selection_required'?'Falta configurar a chave da Firecrawl no Supabase (Edge Functions › Secrets).'
+  :c==='needs_reauth'?'A chave da Firecrawl foi recusada. Confirma-a no Supabase (Edge Functions › Secrets).'
   :c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'É preciso permitir o conector Firecrawl para esta página. Carrega outra vez em Procurar e aceita o pedido.'
   :e&&e.message==='nodata'?'Não encontrei configurações nesta página.':'Não consegui ler o 3dfilamentprofiles.com agora. Tenta de novo ou cola o link do filamento.'};
 Object.assign(ACT,{
@@ -3918,7 +3917,7 @@ Object.assign(ACT,{
     const w=UI.mw,u=mwUrl(w.url);w.err=true;w.opts=null;w.src='url';
     if(!u){w.msg='Cola o link de um modelo do MakerWorld (makerworld.com/…/models/…).';render();return}
     let mcp=null;try{mcp=await window.claude?.use('mcp')}catch(e){}
-    if(!mcp){w.msg='Esta função precisa do conector Firecrawl, que só está disponível com a sessão aberta no Claude.';render();return}
+    if(!mcp){w.msg='Esta função precisa de rede e da função imaginario no Supabase.';render();return}
     w.busy=true;w.msg='';render();
     try{
       const clean=u.origin+u.pathname;
@@ -3929,8 +3928,8 @@ Object.assign(ACT,{
       w.msg=`Dados importados de «${r.title}».${orcImg()?'':' O MakerWorld não deixa trazer a imagem: cola aqui uma captura do modelo (Ctrl/⌘+V) para a juntar.'}`;
     }catch(e){
       const c=e&&e.code;
-      w.msg=c==='server_not_connected'||c==='selection_required'?'Liga o conector Firecrawl em Definições › Conectores do Claude e tenta outra vez.'
-        :c==='needs_reauth'?'O conector Firecrawl precisa de ser autenticado outra vez em Definições › Conectores do Claude.'
+      w.msg=c==='server_not_connected'||c==='selection_required'?'Falta configurar a chave da Firecrawl no Supabase (Edge Functions › Secrets).'
+        :c==='needs_reauth'?'A chave da Firecrawl foi recusada. Confirma-a no Supabase (Edge Functions › Secrets).'
         :c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'É preciso permitir o conector Firecrawl para esta página. Carrega outra vez em Obter e aceita o pedido.'
         :e&&e.message==='nodata'?'Este modelo não tem perfil de impressão com peso e tempo. Usa uma captura ou o .3mf, ou preenche à mão.'
         :'Não consegui obter o modelo agora. Tenta de novo, usa uma captura ou preenche à mão.';
