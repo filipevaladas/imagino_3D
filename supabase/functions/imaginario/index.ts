@@ -1,4 +1,4 @@
-// Imagino 3D Gestor: função no servidor (Supabase Edge Function "imaginario").
+// Imagino 3D Gestor: função no servidor (Supabase Edge Function "imaginario"). Versão 3.
 // Guarda as chaves secretas longe do telemóvel e faz dois serviços para a app:
 //   tipo "claude"    -> assistente Imaginário e leitura de capturas (API da Anthropic)
 //   tipo "firecrawl" -> configurações de filamentos e modelos do MakerWorld (API da Firecrawl)
@@ -62,6 +62,6 @@ Deno.serve(async (req) => {
     return json({ erro: "Tipo de pedido desconhecido" }, 400);
   } catch (e: any) {
     const status = typeof e?.status === "number" ? e.status : 500;
-    return json({ erro: e?.message || "Erro no servidor", code: status === 429 || status === 529 ? "rate_limited" : "erro" }, status);
+    return json({ erro: "[v3] " + (e?.message || "Erro no servidor"), code: status === 429 || status === 529 ? "rate_limited" : "erro" }, status);
   }
 });
