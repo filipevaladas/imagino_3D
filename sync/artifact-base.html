@@ -1730,12 +1730,69 @@ td .due{margin-top:0}
 .gs-i .avt{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none}
 .gs-i .vmain b{font-size:15px;line-height:20px}
 .gs-i .vmain small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:18px;color:#9CA3AF}
+.vgst .vmodo{display:block;margin-top:4px;font-size:12px;line-height:16px;color:#9CA3AF}
 .gs-hint{margin:0;color:#9CA3AF;font-size:14px;line-height:20px}
 .rnask{margin:16px 0 0;padding:16px;border-radius:16px;border:1px solid color-mix(in srgb,#FBBF24 35%,transparent);background:color-mix(in srgb,#FBBF24 10%,transparent)}
 .rnask p{margin:0 0 12px;font-size:14px;line-height:20px}
 .rnask .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .fcompra{display:flex;flex-direction:column;gap:4px;margin-top:16px}
 .fcompra .chk{white-space:normal}
+
+/* datas no iPhone (Safari iOS): o campo de data tem largura mínima própria e esconde o valor; fica com a largura da coluna e o texto alinhado à esquerda */
+.fld{min-width:0}
+.fld input[type=date],.fld input[type=time],.fld input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;line-height:normal;text-align:left}
+.fld input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.4em;color:inherit;margin:0}
+.fld input[type=date]::-webkit-datetime-edit{padding:0}
+
+/* modo de pagamento em ícone (lista de vendas) */
+.pay{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;margin-left:8px;vertical-align:-6px;flex:none}
+.pay-mb{background:#FFFFFF}
+.pay-mb img{height:18px;width:auto;display:block}
+.pay-din{background:#34D399;color:#0F172A}
+.pay svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.pcost-d{margin:-4px 0 12px}
+.pill .pay{width:20px;height:20px;border-radius:6px;margin:0;vertical-align:middle}
+:root:root:root:root:root:root:root:root:root:root:root:root .pill.has-pay{position:relative;padding-right:4px}
+:root:root:root:root:root:root:root:root:root:root:root:root .pill.has-pay select{flex:1 1 auto;width:100%;padding-right:28px!important}
+.pill.has-pay .pay{position:absolute;right:4px;top:50%;transform:translateY(-50%);pointer-events:none}
+:root:root:root:root:root:root:root:root:root:root:root:root .pill.has-pay select:focus{outline:none!important}
+.pill.has-pay:has(select:focus-visible),.pill.has-pay:has(select:focus){box-shadow:0 0 0 3px rgba(155,77,255,.45)}
+.vgd .sum b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.vgd .sum{grid-template-columns:1fr 1fr}.vgd .sum>div:first-child{grid-column:1/-1}}
+.pill .pay-mb img{height:15px}
+.pill .pay svg{width:14px;height:14px}
+.pill .pay+.pay{margin-left:4px}
+
+/* Produtos no telemóvel: PVP em destaque; custo e margem por baixo; tempo na linha seguinte */
+@media (max-width:700px){
+:root:root:root:root:root:root:root .rt.pf td.num:nth-child(4){grid-column:3;grid-row:2;text-align:left;font-size:13px;color:var(--ink-3);font-weight:500}
+:root:root:root:root:root:root:root .rt.pf td.num:nth-child(5){grid-column:4;grid-row:1;text-align:right;font-size:14px;color:var(--ink);font-weight:700}
+:root:root:root:root:root:root:root .rt.pf td.num:nth-child(6){grid-column:4;grid-row:2;text-align:right}
+:root:root:root:root:root:root:root .rt.pf td.num:nth-child(7){grid-column:3;grid-row:3;text-align:left}
+:root:root:root:root:root:root:root .rt.pf td.num:nth-child(4)::before,:root:root:root:root:root:root:root .rt.pf td.num:nth-child(7)::before{display:inline!important;content:attr(data-l) " ";float:none;width:auto;margin:0;font:inherit;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+}
+
+/* histórico de quem criou e alterou */
+.aud{margin:0 0 16px;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font-size:12px;line-height:16px;color:#9CA3AF}
+.aud summary{cursor:pointer;min-height:24px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;list-style:none}
+.aud summary::-webkit-details-marker{display:none}
+.aud summary::after{content:"";width:8px;height:8px;margin-left:auto;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:rotate(45deg);transition:transform 120ms cubic-bezier(.22,1,.36,1)}
+.aud[open] summary::after{transform:rotate(-135deg)}
+.aud b{color:#F1F5F9;font-weight:600}
+.aud ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;max-height:240px;overflow:auto}
+.aud li{display:flex;flex-direction:column;gap:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.aud li:first-child{padding-top:0;border-top:0}
+.aud-c{color:#CBD5E1}
+.aud-c s{color:#6B7280}
+.aud-e{margin:8px 0 0}
+.oqd .aud{margin:16px 0 0}
+
+/* a lista do pagamento tem opções compridas ("Pago · Transferência bancária"): a caixa mantém a largura e o texto escolhido é curto */
+:root:root:root:root:root:root:root:root:root:root:root:root:root .vl .vrow .vst{width:132px;min-width:0;flex:none}
+:root:root:root:root:root:root:root:root:root:root:root:root:root .vl .vrow .vst .pill{width:100%;max-width:100%}
+:root:root:root:root:root:root:root:root:root:root:root:root:root .vst .pill select,:root:root:root:root:root:root:root:root:root:root:root:root:root .vgst .pill select{width:100%;min-width:0;text-overflow:ellipsis;overflow:hidden}
+:root:root:root:root:root:root:root:root:root:root:root:root:root .vgst>div:first-child .pill{width:148px;max-width:100%;box-sizing:border-box}
+.sum .mpct{display:block;margin-top:4px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
 </style>
 
 <div class="shell">
@@ -1916,7 +1973,7 @@ function totals(){
 
 /* ---------- motor de indicadores ---------- */
 const SRC={
-  vendas:{l:'Vendas',dims:{produto:'Produto',cliente:'Cliente',vendedor:'Vendedor',canal:'Canal',producao:'Produção',pagamento:'Pagamento',mes:'Mês'},nums:{total:'Valor total (€)',quantidade:'Quantidade',pvp:'PVP unitário (€)',portes:'Portes pagos (€)'}},
+  vendas:{l:'Vendas',dims:{produto:'Produto',cliente:'Cliente',vendedor:'Vendedor',canal:'Canal',producao:'Produção',pagamento:'Pagamento',modoPag:'Modo de pagamento',mes:'Mês'},nums:{total:'Valor total (€)',quantidade:'Quantidade',pvp:'PVP unitário (€)',portes:'Portes pagos (€)'}},
   custos:{l:'Custos de materiais',dims:{produto:'Produto',tipo:'Tipo',loja:'Loja',mes:'Mês'},nums:{total:'Valor total (€)',quantidade:'Quantidade',unitario:'Valor unitário (€)'}},
   produtos:{l:'Produtos',dims:{nome:'Produto',tema:'Categoria',tipo:'Tipo'},nums:{pvp:'PVP (€)',pesoG:'Peso (g)',tempoH:'Tempo (h)',custo:'Custo de produção (€)',margem:'Margem (€)',margemPct:'Margem (%)'}},
   trabalhos:{l:'Trabalhos de produção',dims:{nome:'Nome',tipo:'Tipo',estado:'Estado',cliente:'Cliente'},nums:{}},
@@ -1929,7 +1986,7 @@ const CALCS={none:'Sem cálculo',sub:'A − B',add:'A + B',div:'A ÷ B (em %)',m
 const TIPOS={kpi:'Número',barras:'Barras',rosca:'Rosca',linha:'Linha no tempo',tabela:'Tabela'};
 function rowsOf(src){
   switch(src){
-    case 'vendas':return S.vendas.map(s=>({...s,total:s.pagamento==='Oferta'?0:saleTotal(s),quantidade:num(s.quantidade),pvp:num(s.pvp),portes:num(s.portes),mes:mesOf(s.data),vendedor:s.vendedor||'Sem vendedor',canal:s.canal||'Sem canal',producao:s.producao||'—',pagamento:s.pagamento||'—'}));
+    case 'vendas':return S.vendas.map(s=>({...s,total:s.pagamento==='Oferta'?0:saleTotal(s),quantidade:num(s.quantidade),pvp:num(s.pvp),portes:num(s.portes),mes:mesOf(s.data),vendedor:s.vendedor||'Sem vendedor',canal:s.canal||'Sem canal',producao:s.producao||'—',pagamento:s.pagamento||'—',modoPag:s.modoPag||'Sem modo'}));
     case 'custos':return S.custos.map(c=>({...c,total:num(c.total),quantidade:num(c.quantidade),unitario:costUnit(c),mes:mesOf(c.data),tipo:c.tipo||'—',loja:c.loja||'—'}));
     case 'produtos':return S.produtos.map(p=>{const c=prodCost(p),v=num(p.pvp);return {...p,tema:p.tema||'—',tipo:p.tipo||'—',custo:c,margem:c==null?null:v-c,margemPct:c==null||!(v>0)?null:(v-c)/v}});
     case 'orcamentos':return S.orcamentos.map(o=>{const e=o.entrada||{},p=S.produtos.find(x=>x.id===e.produto||norm(x.nome)===norm(e.produto));return {...o,total:num(o.total),estado:o.estado||'Por aceitar',cliente:e.cliente||'—',produto:p?p.nome:(e.produto||'—'),mes:mesOf(o.data)}});
@@ -2064,11 +2121,11 @@ const kpis=(a,c)=>`<div class="kpis ${c||'row1'}">${a.map((k,i)=>{const [ic,c]=k
 const head=(t,p,acts)=>`<div class="vhead"><div><h1>${esc(t)}</h1>${p?`<p>${esc(p)}</p>`:''}</div><div class="acts">${acts||''}${window.NT?NT.bell():''}</div></div>`;
 const addBtn=(col,l)=>CAN?`<button class="btn pri" data-act="new" data-col="${col}">${ico('plus')} ${esc(l)}</button>`:'';
 const opts=(arr,val,all)=>(all!=null?`<option value="">${esc(all)}</option>`:'')+arr.map(o=>`<option value="${esc(o)}" ${String(o)===String(val)?'selected':''}>${esc(o)}</option>`).join('');
-function pillSel(col,id,k,list,val){
+function pillSel(col,id,k,list,val,ex,modo){
   const t=TONE[val]||'mute';
-  if(!CAN)return `<span class="pill static tone-${t}"><i></i>${esc(val||'—')}</span>`;
+  if(!CAN)return `<span class="pill static tone-${t}"><i></i>${esc(val||'—')}${ex||''}</span>`;
   const l=list.includes(val)||!val?list:[val,...list];
-  return `<span class="pill tone-${t}"><i></i><select data-chg="inl" data-col="${col}" data-id="${esc(id)}" data-k="${k}" aria-label="${esc(k)}">${val?'':'<option value="">—</option>'}${opts(l,val)}</select></span>`;
+  return `<span class="pill tone-${t}${ex?' has-pay':''}"><i></i><select data-chg="inl" data-col="${col}" data-id="${esc(id)}" data-k="${k}" aria-label="${esc(k)}">${val?'':'<option value="">—</option>'}${col==='vendas'&&k==='pagamento'?pagOpts(val,modo):opts(l,val)}</select>${ex||''}</span>`;
 }
 function tbl(id,cols,rows,o={}){
   const st=UI.sort[id]||o.def||null;let rs=rows.slice();
@@ -2160,18 +2217,18 @@ function prazoInfo(entrega,prod){
   return {t:`Entregar até ${entrega.slice(8,10)}/${entrega.slice(5,7)}`,tone:'mute',n};
 }
 const prazoTag=p=>p?`<span class="due tone-${p.tone}">${esc(p.t)}</span>`:'';
-function gPill(key,k,list,val){
+function gPill(key,k,list,val,ex,modo){
   const t=TONE[val]||'mute';
-  if(!CAN)return `<span class="pill static tone-${t}"><i></i>${esc(val||'—')}</span>`;
-  return `<span class="pill tone-${t}"><i></i><select data-chg="ginl" data-key="${esc(key)}" data-k="${k}" aria-label="${esc(k)}">${opts(list,val)}</select></span>`;
+  if(!CAN)return `<span class="pill static tone-${t}"><i></i>${esc(val||'—')}${ex||''}</span>`;
+  return `<span class="pill tone-${t}${ex?' has-pay':''}"><i></i><select data-chg="ginl" data-key="${esc(key)}" data-k="${k}" aria-label="${esc(k)}">${k==='pagamento'?pagOpts(val,modo):opts(list,val)}</select>${ex||''}</span>`;
 }
 function vgModal(key){
   const gr=vGroups().find(x=>x.key===key);if(!gr)return '';
   return `<div class="dlg vgd" role="dialog" aria-labelledby="vgt"><h2 id="vgt">${esc(gr.cliente||'Sem cliente')} <span class="tagc">${gr.n} produtos</span></h2>
-    <div class="sum"><div><small>Total</small><b>${eur(gr.total)}</b></div><div><small>Data</small><b>${esc(gr.data||'—')}</b></div><div><small>Entregar até</small><b>${esc(gr.entrega||'—')}</b></div></div>
-    <div class="vgst"><div><small>Pagamento</small>${gPill(key,'pagamento',PAG,gr.pag)}</div><div><small>Produção geral</small>${gPill(key,'producao',PROD,gr.prod)}</div></div>
+    <div class="sum"><div><small>Total</small><b>${eur(gr.total)}</b></div><div><small>Data</small><b>${esc(dmy(gr.data))}</b></div><div><small>Entregar até</small><b>${esc(dmy(gr.entrega))}</b></div></div>
+    <div class="vgst"><div><small>Pagamento</small>${gPill(key,'pagamento',PAG,gr.pag,gr.pag==='Pago'?[...new Set(gr.items.map(x=>x.modoPag).filter(Boolean))].map(payIco).join(''):'',[...new Set(gr.items.map(x=>x.modoPag).filter(Boolean))].length===1?[...new Set(gr.items.map(x=>x.modoPag).filter(Boolean))][0]:'')}${(()=>{const m=[...new Set(gr.items.map(x=>x.modoPag).filter(Boolean))];return m.length?`<small class="vmodo">${gr.pag==='Pago'?'':'Previsto: '}${esc(m.join(' · '))}</small>`:''})()}</div><div><small>Produção geral</small>${gPill(key,'producao',PROD,gr.prod)}</div></div>
     <div class="vl">${gr.items.map(r=>`<div class="vrow vgl">${pthumb(r)}<div class="vmain"><b>${esc(r.produto||'Sem produto')}</b><small>${nf(num(r.quantidade))} × · <strong>${eur(saleTotal(r))}</strong></small></div><div class="vst">${CAN?`<span class="pill tone-${TONE[r.producao]||'mute'}"><i></i><select data-chg="vgl" data-id="${esc(r.id)}" data-key="${esc(key)}" aria-label="Produção de ${esc(r.produto||'')}">${opts(PROD,r.producao)}</select></span><button class="ibtn" type="button" data-act="edit" data-col="vendas" data-id="${esc(r.id)}" aria-label="Editar ${esc(r.produto||'')}">${ico('edit')}</button>`:`<span class="pill static tone-${TONE[r.producao]||'mute'}"><i></i>${esc(r.producao||'—')}</span>`}</div></div>`).join('')}</div>
-    <p class="hint">O estado geral da venda segue os produtos: só fica "Por entregar" quando todos estão por entregar. Ao marcar "Entregue" no estado geral, todos os produtos passam a entregues.</p>
+    ${audHtml(gr.items,'venda')}<p class="hint">O estado geral da venda segue os produtos: só fica "Por entregar" quando todos estão por entregar. Ao marcar "Entregue" no estado geral, todos os produtos passam a entregues.</p>
     <div class="dact"><button class="btn pri" type="button" data-act="closeModal">Fechar</button></div></div>`;
 }
 VIEWS.vendas=function(){
@@ -2183,9 +2240,9 @@ VIEWS.vendas=function(){
   rows=rows.slice().sort(ord==='nome'?((x,y)=>String(x.cliente||'').localeCompare(String(y.cliente||''),'pt',{sensitivity:'base'})||String(x.items[0]?.produto||'').localeCompare(String(y.items[0]?.produto||''),'pt',{sensitivity:'base'})||String(y.data||'').localeCompare(String(x.data||''))):((x,y)=>String(y.data||'').localeCompare(String(x.data||''))||String(y.key).localeCompare(String(x.key))));
   const ordSeg=`<div class="fgrp"><span class="lbl">Ordenar</span><div class="seg" role="group" aria-label="Ordenar">${[['recente','Mais recente'],['nome','Nome A–Z']].map(([v,l])=>`<button type="button" data-act="fseg" data-t="vendas" data-k="ordem" data-v="${v}" aria-pressed="${ord===v}">${l}</button>`).join('')}</div></div>`;
   const row=gr=>{
-    if(gr.n===1){const r=gr.items[0];return `<div class="vrow ${CAN?'click':''}" ${CAN?`role="button" tabindex="0" data-act="edit" data-col="vendas" data-id="${esc(r.id)}"`:''}>${pthumb(r)}<div class="vmain"><b>${esc(r.cliente||'Sem cliente')}</b><small>${esc(r.produto||'Sem produto')} · <strong>${eur(saleTotal(r))}</strong></small>${prazoTag(prazoInfo(r.entrega,r.producao))}</div><div class="vst">${pillSel('vendas',r.id,'pagamento',PAG,r.pagamento)}${pillSel('vendas',r.id,'producao',PROD,r.producao)}</div></div>`}
+    if(gr.n===1){const r=gr.items[0];return `<div class="vrow ${CAN?'click':''}" ${CAN?`role="button" tabindex="0" data-act="edit" data-col="vendas" data-id="${esc(r.id)}"`:''}>${pthumb(r)}<div class="vmain"><b>${esc(r.cliente||'Sem cliente')}</b><small>${esc(r.produto||'Sem produto')} · <strong>${eur(saleTotal(r))}</strong></small>${prazoTag(prazoInfo(r.entrega,r.producao))}</div><div class="vst">${pillSel('vendas',r.id,'pagamento',PAG,r.pagamento,r.pagamento==='Pago'?payIco(r.modoPag):'',r.modoPag)}${pillSel('vendas',r.id,'producao',PROD,r.producao)}</div></div>`}
     const names=gr.items.map(x=>x.produto||'Sem produto').join(', ');
-    return `<div class="vrow click vg" role="button" tabindex="0" data-act="vgOpen" data-key="${esc(gr.key)}"><span class="vth">${pthumb(gr.items[0])}<i class="vcnt">${gr.n}</i></span><div class="vmain"><b>${esc(gr.cliente||'Sem cliente')} <span class="tagc">${gr.n} produtos</span></b><small>${esc(names)} · <strong>${eur(gr.total)}</strong></small>${prazoTag(prazoInfo(gr.entrega,gr.prod))}</div><div class="vst">${gPill(gr.key,'pagamento',PAG,gr.pag)}${gPill(gr.key,'producao',PROD,gr.prod)}</div></div>`;
+    return `<div class="vrow click vg" role="button" tabindex="0" data-act="vgOpen" data-key="${esc(gr.key)}"><span class="vth">${pthumb(gr.items[0])}<i class="vcnt">${gr.n}</i></span><div class="vmain"><b>${esc(gr.cliente||'Sem cliente')} <span class="tagc">${gr.n} produtos</span></b><small>${esc(names)} · <strong>${eur(gr.total)}</strong></small>${prazoTag(prazoInfo(gr.entrega,gr.prod))}</div><div class="vst">${gPill(gr.key,'pagamento',PAG,gr.pag,gr.pag==='Pago'?[...new Set(gr.items.map(x=>x.modoPag).filter(Boolean))].map(payIco).join(''):'',[...new Set(gr.items.map(x=>x.modoPag).filter(Boolean))].length===1?[...new Set(gr.items.map(x=>x.modoPag).filter(Boolean))][0]:'')}${gPill(gr.key,'producao',PROD,gr.prod)}</div></div>`;
   };
   return head('Vendas','Toca numa venda para ver os detalhes. Altera o pagamento e a produção diretamente na lista.',addBtn('vendas','Nova venda'))+
     kpis([{l:'Receitas',v:eur(T.rec),s:`${all.length} vendas${T.oferta?' · '+eur(T.oferta)+' em ofertas, fora das receitas':''}`},{l:'Recebido',v:eur(T.pago)},{l:'Por receber',v:eur(T.porPagar)},{l:'Por entregar',v:nf(porEntregar)}],'row1')+
@@ -2217,7 +2274,7 @@ VIEWS.portefolio=function(){
   const tg=r=>{const t=tagsOf(r);return t.length?t.map(x=>`<span class="tagc">${esc(x)}</span>`).join(' '):'<span class="ph">—</span>'};
   const vis=rows.map(p=>p.id);window.PF.visible=()=>vis;
   const sl=UI.pf.sel,allOn=vis.length&&vis.every(id=>sl.includes(id));
-  const cols=[{k:'sel',l:'',cls:'selc',r:r=>`<button type="button" class="pfck" data-act="pfSel" data-id="${esc(r.id)}" aria-pressed="${sl.includes(r.id)}" aria-label="Selecionar ${esc(r.nome)}"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`,v:r=>sl.includes(r.id)?0:1},{k:'imagem',l:'Imagem',cls:'thc',r:imgCell,v:r=>r.nome},{k:'nome',l:'Produto',cls:'name'},{k:'pvp',l:'PVP',n:1,r:r=>money(r.pvp)},{k:'marg',l:'Margem',n:1,r:r=>r._p==null?'<span class="ph">—</span>':pct(r._p),v:r=>r._p==null?-1:r._p},{k:'tempo',l:'Tempo',n:1,r:r=>has(r.tempoH)&&num(r.tempoH)>0?hm(num(r.tempoH)):'<span class="ph">—</span>',v:r=>num(r.tempoH)}];
+  const cols=[{k:'sel',l:'',cls:'selc',r:r=>`<button type="button" class="pfck" data-act="pfSel" data-id="${esc(r.id)}" aria-pressed="${sl.includes(r.id)}" aria-label="Selecionar ${esc(r.nome)}"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`,v:r=>sl.includes(r.id)?0:1},{k:'imagem',l:'Imagem',cls:'thc',r:imgCell,v:r=>r.nome},{k:'nome',l:'Produto',cls:'name'},{k:'_c',l:'Custo',n:1,r:r=>r._c==null?'<span class="ph">—</span>':eur(r._c),v:r=>r._c},{k:'pvp',l:'PVP',n:1,r:r=>money(r.pvp)},{k:'marg',l:'Margem',n:1,r:r=>r._p==null?'<span class="ph">—</span>':pct(r._p),v:r=>r._p==null?-1:r._p},{k:'tempo',l:'Tempo',n:1,r:r=>has(r.tempoH)&&num(r.tempoH)>0?hm(num(r.tempoH)):'<span class="ph">—</span>',v:r=>num(r.tempoH)}];
   const nsel=sl.filter(id=>S.produtos.some(p=>p.id===id)).length;
   const pfbar=`<div class="pfbar ${nsel?'on':''}"><span><b>${nsel}</b> ${nsel===1?'selecionado':'selecionados'}</span><button class="btn sm" type="button" data-act="pfAll">${allOn?'Todos selecionados':'Selecionar visíveis ('+vis.length+')'}</button>${nsel?`<button class="btn sm" type="button" data-act="pfClear">Limpar</button><button class="btn pri sm" type="button" data-act="pfOpen">Gerar PDF</button>`:''}</div>`;
   return head('Produtos','Cada produto tem categoria, tipo e etiquetas, usados para segmentar o catálogo. O custo e a margem calculam-se com os preços das Definições.',(window.descBtn?window.descBtn():'')+addBtn('produtos','Novo produto'))+
@@ -2311,7 +2368,7 @@ VIEWS.definicoes=function(){
 
 /* ---------- exportação CSV (Excel em português: separador ; e vírgula decimal) ---------- */
 const EXP={
-  vendas:{l:'Vendas',rows:()=>S.vendas,cols:[['data','Data'],['cliente','Cliente'],['produto','Produto'],['quantidade','Quantidade',1],['pvp','PVP unitário (€)',1],['_t','Total (€)',1,r=>saleTotal(r)],['portes','Portes pagos (€)',1],['pagamento','Pagamento'],['producao','Produção'],['vendedor','Vendedor'],['canal','Canal'],['entrega','Entregar até'],['custoUnit','Custo unitário na venda (€)',1],['pedido','Pedido']]},
+  vendas:{l:'Vendas',rows:()=>S.vendas,cols:[['data','Data'],['cliente','Cliente'],['produto','Produto'],['quantidade','Quantidade',1],['pvp','PVP unitário (€)',1],['_t','Total (€)',1,r=>saleTotal(r)],['portes','Portes pagos (€)',1],['pagamento','Pagamento'],['modoPag','Modo de pagamento'],['producao','Produção'],['vendedor','Vendedor'],['canal','Canal'],['entrega','Entregar até'],['custoUnit','Custo unitário na venda (€)',1],['pedido','Pedido']]},
   custos:{l:'Compras',rows:()=>S.custos,cols:[['data','Data'],['produto','Material'],['tipo','Tipo'],['loja','Loja'],['quantidade','Quantidade',1],['unitario','Valor unitário (€)',1],['total','Total (€)',1]]},
   clientes:{l:'Clientes',rows:()=>S.clientes,cols:[['nome','Nome'],['telefone','Telefone'],['email','Email'],['nif','NIF'],['_d','Envio',0,r=>window.destName?window.destName(r.destino):r.destino],['morada','Morada'],['notas','Notas']]},
   produtos:{l:'Produtos',rows:()=>S.produtos,cols:[['nome','Nome'],['tema','Categoria'],['tipo','Tipo'],['etiquetas','Etiquetas'],['pvp','PVP (€)',1],['pesoG','Peso (g)',1],['tempoH','Tempo (h)',1],['_c','Custo de produção (€)',1,r=>{const c=prodCost(r);return c==null?'':Math.round(c*100)/100}]]}
@@ -2335,6 +2392,47 @@ const names=(col,k)=>distinct(S[col],k);
 const TIPOS_PROD=['Decoração','Base/suporte','Porta-velas','Porta-chaves','Utilitário','Brinquedo','Presente personalizado'];
 const tagsOf=p=>String(p.etiquetas||'').split(',').map(x=>x.trim()).filter(Boolean);
 const allTags=()=>[...new Set(S.produtos.flatMap(tagsOf))].sort((a,b)=>a.localeCompare(b,'pt'));
+const MODOS_PAG=['MBWay','Dinheiro','Transferência bancária'];
+/* ícone do modo de pagamento: logótipos MB WAY e Transferência Bancária enviados pelo Filipe; notas (Lucide banknote) com o traço dos ícones do DS */
+const MBWAY_IMG='data:image/png;base64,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';
+const TB_IMG='data:image/png;base64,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';
+const PAY_SVG={
+  'Dinheiro':'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+};
+const dmy=d=>d&&/^\d{4}-\d{2}-\d{2}/.test(d)?`${d.slice(8,10)}/${d.slice(5,7)}/${d.slice(0,4)}`:(d||'—');
+/* custo de produção no detalhe do produto: atualiza enquanto se escreve o peso, o tempo, o rolo ou o custo manual */
+function prodCostBox(v){
+  const c=prodCost(v),pvp=has(v.pvp)?num(v.pvp):null,m=c!=null&&pvp!=null?pvp-c:null,mp=m!=null&&pvp>0?m/pvp:null;
+  let det='Preenche o peso e o tempo de impressão para calcular.';
+  if(has(v.custoManual))det='Custo manual (substitui o cálculo).';
+  else if(c!=null){const rl=v.filamento&&S.filamentos.find(r=>r.id===v.filamento),kg=rl&&num(rl.pesoG)>0&&has(rl.custo)?num(rl.custo)/num(rl.pesoG)*1000:eurKg();
+    det=`Filamento ${eur(num(v.pesoG)/1000*kg)} · energia ${eur(num(v.tempoH)*custoHora())} · extra ${eur(num(cfg().extra))}`}
+  return `<div class="sum"><div><small>Custo de produção</small><b>${c==null?'—':eur(c)}</b></div><div><small>PVP</small><b>${pvp==null?'—':eur(pvp)}</b></div><div><small>Margem</small><b style="color:var(${m!=null&&m<0?'--bad':'--good'})">${m==null?'—':eur(m)+(mp!=null?' · '+pct(mp):'')}</b></div></div><p class="hint pcost-d">${esc(det)}</p>`;
+}
+document.addEventListener('input',e=>pcostUpd(e));document.addEventListener('change',e=>pcostUpd(e));
+function pcostUpd(e){
+  if(!FORM||FORM.col!=='produtos')return;const box=document.getElementById('pcost');const f=e.target.closest&&e.target.closest('form[data-form=record]');if(!box||!f)return;
+  const v={};for(const k of ['pesoG','tempoH','custoManual','pvp','filamento']){const el=f.elements[k];if(el){const x=String(el.value).trim().replace(',','.');v[k]=x===''?null:(k==='filamento'?x:Number(x))}}
+  box.innerHTML=prodCostBox(v);
+}
+/* opções do pagamento na lista: "Pago · MBWay", "Pago · Dinheiro", "Pago · Transferência bancária"; a opção escolhida mostra só "Pago" (o ícone indica o modo) */
+function pagOpts(val,modo){
+  let h='';
+  for(const p of PAG){
+    if(p!=='Pago'){h+=`<option value="${esc(p)}" ${p===val?'selected':''}>${esc(p)}</option>`;continue}
+    if(val==='Pago')h+=`<option value="Pago|${esc(modo||'')}" selected>Pago</option>`;
+    for(const m of MODOS_PAG)if(!(val==='Pago'&&modo===m))h+=`<option value="Pago|${esc(m)}">Pago · ${esc(m)}</option>`;
+  }
+  return h;
+}
+const pagSplit=v=>{const i=String(v).indexOf('|');return i<0?{pagamento:v}:{pagamento:v.slice(0,i),modoPag:v.slice(i+1)||null}};
+function payIco(m){
+  if(!m)return '';
+  if(m==='MBWay')return `<span class="pay pay-mb" role="img" aria-label="Pagamento: MBWay" title="MBWay"><img src="${MBWAY_IMG}" alt=""></span>`;
+  if(m==='Transferência bancária')return `<span class="pay pay-mb" role="img" aria-label="Pagamento: Transferência bancária" title="Transferência bancária"><img src="${TB_IMG}" alt=""></span>`;
+  const sv=PAY_SVG[m];if(!sv)return `<span class="pay-t">${esc(m)}</span>`;
+  return `<span class="pay ${m==='Dinheiro'?'pay-din':'pay-tr'}" role="img" aria-label="Pagamento: ${esc(m)}" title="${esc(m)}"><svg viewBox="0 0 24 24" aria-hidden="true">${sv}</svg></span>`;
+}
 const CANAIS=['Encomenda direta','Feira','Instagram','Facebook','Loja online','Loja física'];
 const SCHEMA={
   vendas:{t:'venda',g6:1,fields:[
@@ -2342,7 +2440,7 @@ const SCHEMA={
     {k:'cliente',l:'Cliente',t:'text',full:1,list:()=>names('vendas','cliente')},
     {k:'vendedor',l:'Vendedor',t:'text',full:1,list:()=>[...new Set([...((window.AUTH&&AUTH.st.users)||[]).map(u=>u.nome||u.user),...names('vendas','vendedor')])],def:()=>{const m=window.AUTH&&AUTH.st&&AUTH.st.me;return m?(m.nome||m.user):''}},
     {k:'quantidade',l:'Quantidade',t:'number',def:1,step:1,w:2},{k:'pvp',l:'PVP unit. (€)',t:'number',step:.01,w:2},{k:'portes',l:'Portes pagos (€)',t:'number',step:.01,w:2,hint:'Pagos por ti. Descontam na margem.',tip:'Se cobras o envio ao cliente, soma-o ao PVP.'},
-    {k:'producao',l:'Produção',t:'select',opts:PROD,def:'Falta produzir',full:1},{k:'pagamento',l:'Pagamento',t:'select',opts:PAG,def:'Por pagar',full:1},
+    {k:'producao',l:'Produção',t:'select',opts:PROD,def:'Falta produzir',full:1},{k:'pagamento',l:'Pagamento',t:'select',opts:PAG,def:'Por pagar',full:1},{k:'modoPag',l:'Modo de pagamento',t:'select',full:1,kv:()=>MODOS_PAG.map(m=>[m,m]),hint:'Como o cliente pagou ou vai pagar.'},
     {k:'data',l:'Data',t:'date',def:()=>today()},{k:'entrega',l:'Entregar até',t:'date',hint:'Opcional. O Resumo avisa quando a data se aproxima.'},
     {k:'canal',l:'Canal de venda',t:'select',full:1,kv:()=>[...new Set([...CANAIS,...names('vendas','canal')])].map(c=>[c,c])}]},
   custos:{t:'compra',fields:[
@@ -2390,7 +2488,7 @@ function saleProd(s){
 }
 function saleSummary(s){
   const m=saleMargin(s),ped=s.pedido?S.vendas.filter(x=>x.pedido===s.pedido&&x.id!==s.id):[];
-  return `<div class="sum"><div><small>Total</small><b>${eur(saleTotal(s))}</b></div><div><small>Margem${has(s.custoUnit)?'':' (custo atual)'}</small><b style="color:var(${m!=null&&m<0?'--bad':'--good'})">${m==null?'—':eur(m)}</b></div><div><small>Data</small><b>${esc(s.data||'—')}</b></div></div>${ped.length?`<div class="sped"><small>Mesma venda</small>${ped.map(x=>`<button type="button" class="chipb" data-act="edit" data-col="vendas" data-id="${esc(x.id)}">${esc(x.produto)} × ${nf(num(x.quantidade))}</button>`).join('')}</div>`:''}`;
+  return `<div class="sum"><div><small>Total</small><b>${eur(saleTotal(s))}</b></div><div><small>Margem${has(s.custoUnit)?'':' (custo atual)'}</small><b style="color:var(${m!=null&&m<0?'--bad':'--good'})">${m==null?'—':eur(m)+(saleTotal(s)>0?`<span class="mpct">${pct(m/saleTotal(s))}</span>`:'')}</b></div><div><small>Data</small><b>${esc(dmy(s.data))}</b></div></div>${ped.length?`<div class="sped"><small>Mesma venda</small>${ped.map(x=>`<button type="button" class="chipb" data-act="edit" data-col="vendas" data-id="${esc(x.id)}">${esc(x.produto)} × ${nf(num(x.quantidade))}</button>`).join('')}</div>`:''}`;
 }
 let FORM=null;
 function openForm(col,id){
@@ -2398,7 +2496,7 @@ function openForm(col,id){
   FORM={col,id:it?it.id:null,anexos:it&&it.anexos?JSON.parse(JSON.stringify(it.anexos)):[],confirm:false,imgId:it?it.imagem||null:null,imgUrl:null,uploaded:[],saved:false,cores:it&&it.cores?JSON.parse(JSON.stringify(it.cores)):[],cfg:it&&it.config?JSON.parse(JSON.stringify(it.config)):null,cfgUrl:it?it.perfil||'':'',cfgCands:null};
   const vals={};sc.fields.forEach(f=>{vals[f.k]=it?it[f.k]:(typeof f.def==='function'?f.def():f.def)});
   if(col==='custos'&&it&&!has(it.unitario)&&num(it.quantidade)>0&&has(it.total))vals.unitario=Math.round(num(it.total)/num(it.quantidade)*10000)/10000;
-  showModal(`<form class="dlg" data-form="record" aria-labelledby="dt"><h2 id="dt">${it?'Editar':(['produto','trabalho','rolo','consumo'].includes(sc.t)?'Novo':'Nova')} ${sc.t}</h2>${col==='produtos'?imgBlock()+(window.impHtml?window.impHtml():''):''}${col==='vendas'&&it?saleProd(it)+saleSummary(it):''}<div class="fgrid ${sc.g6?'g6':''}">${sc.fields.map(f=>fieldHtml(f,vals[f.k])).join('')}</div>${col==='filamentos'&&window.fcfgHtml?window.fcfgHtml():''}${col==='filamentos'&&!it?'<div class="fcompra"><label class="chk"><input type="checkbox" name="_compra" checked> Registar também como compra em Materiais</label><span class="hint">Cria a compra com o custo do rolo, para o total gasto e a margem ficarem certos sem registar duas vezes.</span></div>':''}${col==='vendas'&&!it&&window.vitensHtml?window.vitensHtml():''}${window.anxHtml?window.anxHtml():''}
+  showModal(`<form class="dlg" data-form="record" aria-labelledby="dt"><h2 id="dt">${it?'Editar':(['produto','trabalho','rolo','consumo'].includes(sc.t)?'Novo':'Nova')} ${sc.t}</h2>${col==='produtos'?imgBlock()+(window.impHtml?window.impHtml():''):''}${col==='vendas'&&it?saleProd(it)+saleSummary(it)+audHtml([it],'venda'):''}${col==='produtos'?`<div id="pcost">${prodCostBox(vals)}</div>`:''}<div class="fgrid ${sc.g6?'g6':''}">${sc.fields.map(f=>fieldHtml(f,vals[f.k])).join('')}</div>${col==='filamentos'&&window.fcfgHtml?window.fcfgHtml():''}${col==='filamentos'&&!it?'<div class="fcompra"><label class="chk"><input type="checkbox" name="_compra" checked> Registar também como compra em Materiais</label><span class="hint">Cria a compra com o custo do rolo, para o total gasto e a margem ficarem certos sem registar duas vezes.</span></div>':''}${col==='vendas'&&!it&&window.vitensHtml?window.vitensHtml():''}${window.anxHtml?window.anxHtml():''}
     <div class="dfoot"><div>${it?`<button class="btn danger" type="button" data-act="delRec">Eliminar</button>`:''}</div><div class="row"><button class="btn" type="button" data-act="closeModal">Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></div></form>`);
   if(!matchMedia('(max-width:860px)').matches)setTimeout(()=>$('#modal input,#modal select')?.focus(),30);
 }
@@ -2546,9 +2644,9 @@ const CHG={
   async img(t){const f=t.files[0];t.value='';await imgFromFile(f)},
   semCat(t){(UI.f.portefolio=UI.f.portefolio||{}).cat=t.checked?'sem':'';sched()},
   flt(t){(UI.f[t.dataset.t]=UI.f[t.dataset.t]||{})[t.dataset.k]=t.value;sched()},
-  async ginl(t){const key=t.dataset.key;for(const r of S.vendas.filter(x=>gKey(x)===key))await save('vendas',{...r,[t.dataset.k]:t.value});if(document.querySelector('#modal .vgd'))showModal(vgModal(key))},
+  async ginl(t){const key=t.dataset.key;const pv=t.dataset.k==='pagamento'?pagSplit(t.value):{[t.dataset.k]:t.value};for(const r of S.vendas.filter(x=>gKey(x)===key))await save('vendas',{...r,...pv,...(pv.modoPag===null?{modoPag:r.modoPag||null}:{})});if(document.querySelector('#modal .vgd'))showModal(vgModal(key))},
   async vgl(t){const it=S.vendas.find(x=>x.id===t.dataset.id);if(it)await save('vendas',{...it,producao:t.value});if(document.querySelector('#modal .vgd'))showModal(vgModal(t.dataset.key))},
-  async inl(t){const it=S[t.dataset.col].find(x=>x.id===t.dataset.id);if(it)await save(t.dataset.col,{...it,[t.dataset.k]:t.value})},
+  async inl(t){const it=S[t.dataset.col].find(x=>x.id===t.dataset.id);if(!it)return;const pv=t.dataset.col==='vendas'&&t.dataset.k==='pagamento'?pagSplit(t.value):{[t.dataset.k]:t.value};if(pv.modoPag===null)pv.modoPag=it.modoPag||null;await save(t.dataset.col,{...it,...pv})},
   async plan(t){const p=S.planos.find(x=>x.id===t.dataset.id);if(!p)return;const k=t.dataset.k;
     const a=p.partes.map((x,i)=>i===+t.dataset.i?{...x,[k]:k==='nome'?t.value:Math.max(0,num(t.value))}:x);await save('planos',{...p,partes:a})},
   async planF(t){const p=S.planos.find(x=>x.id===t.dataset.id);if(!p)return;const k=t.dataset.k;await save('planos',{...p,[k]:k==='nome'?t.value:Math.max(0,num(t.value))})},
@@ -3494,7 +3592,7 @@ function prodInfo(name){
   const p=pByName(name);
   if(!p)return `<span class="muted">Este produto não está no portefólio.</span>`;
   const c=prodCost(p),pv=num(p.pvp);
-  return `${p.imagem?`<button type="button" class="pinf-t" data-act="zoom" data-id="${esc(p.imagem)}" data-n="${esc(p.nome)}" aria-label="Ver imagem de ${esc(p.nome)} maior">${thumb(p)}</button>`:`<span class="pinf-t">${thumb(p)}</span>`}<span><b>${esc(p.nome)}</b> · ${p.tema?esc(p.tema)+' · ':''}PVP ${has(p.pvp)?eur(pv):'—'} · custo ${c==null?'<span class="ph">por preencher</span>':eur(c)}${c!=null&&pv?` · margem <b style="color:var(${pv-c<0?'--bad':'--good'})">${eur(pv-c)}</b>`:''}</span>`;
+  return `${p.imagem?`<button type="button" class="pinf-t" data-act="zoom" data-id="${esc(p.imagem)}" data-n="${esc(p.nome)}" aria-label="Ver imagem de ${esc(p.nome)} maior">${thumb(p)}</button>`:`<span class="pinf-t">${thumb(p)}</span>`}<span><b>${esc(p.nome)}</b> · ${p.tema?esc(p.tema)+' · ':''}PVP ${has(p.pvp)?eur(pv):'—'} · custo ${c==null?'<span class="ph">por preencher</span>':eur(c)}${c!=null&&pv?` · margem <b style="color:var(${pv-c<0?'--bad':'--good'})">${eur(pv-c)}${pv>0?' ('+pct((pv-c)/pv)+')':''}</b>`:''}</span>`;
 }
 function prodQcHtml(id,nome,pv){
   const p=id+'-';
@@ -3870,7 +3968,7 @@ Object.assign(ACT,{
      <div class="fld"><label>Estado</label><select class="sel-s" data-chg="orcestado" data-id="${esc(s.id)}" ${CAN?'':'disabled'}>${ESTADOS.map(x=>`<option ${s.estado===x?'selected':''}>${x}</option>`).join('')}</select></div>
      <h3 class="sec-h" style="font-size:13px;margin:12px 0 4px">Custo por unidade</h3><div class="rtab">${mats}${parts}${row('Custo por unidade',eur(r.custo),1)}</div>
      <h3 class="sec-h" style="font-size:13px;margin:12px 0 4px">Preço</h3><div class="rtab">${row('Preço de venda s/ IVA (unid.)',eur(r.preco))}${r.q>1?row(`Total ${r.q} unidades`,eur(r.itens)):''}${num(o.desc)?row(`Desconto ${nf(num(o.desc))}%`,'− '+eur(r.desc)):''}${r.portes?row('Envio CTT',eur(r.portes)):''}${o.ivaOn&&num(o.iva)?row(`IVA ${nf(num(o.iva))}%`,eur(r.iva)):''}${row('Margem',eur(r.margem))}${r.t?row('Lucro por hora',eur(r.margem/r.q/r.t)):''}${row('Total',eur(r.total),1)}</div>
-     <div class="oqd-a"><button class="btn" type="button" data-act="closeModal">Fechar</button>${CAN?`<button class="btn primary" type="button" data-act="orcEditFromView" data-id="${esc(s.id)}">Editar no simulador</button>`:''}</div></div>`)},
+     ${audHtml([s],'orcamento')}<div class="oqd-a"><button class="btn" type="button" data-act="closeModal">Fechar</button>${CAN?`<button class="btn primary" type="button" data-act="orcEditFromView" data-id="${esc(s.id)}">Editar no simulador</button>`:''}</div></div>`)},
   orcEditFromView(t){closeModal();ACT.orcOpen(t)},
   orcOpen(t){const s=S.orcamentos.find(x=>x.id===t.dataset.id);if(!s)return;UI.mw={url:'',busy:false,msg:'',err:false,title:'',opts:null,sel:0};UI.orcImgTmp='';const e=s.entrada||{};UI.orc={...NEW(),...JSON.parse(JSON.stringify(e)),id:s.id,estado:s.estado||'Por aceitar'};const q=UI.orc;if(q.mode!=='none'&&q.mode!=='pvp'){q.mm=q.mode;const v=q.mode==='mult'?num(q.mult):num(q.mark);q.custom=!((q.mode==='mult'?[2,3,4,5]:[10,20,30,50]).includes(v))}UI.orcMsg='';UI.orcPdf=null;sched();window.scrollTo({top:0,behavior:'smooth'})},
   orcDel(t){UI.confirm='orc-'+t.dataset.id;sched()},
@@ -4183,7 +4281,7 @@ window.vitensRecords=function(o){
   const v=FORM.vitens||[];if(!v.length)return [];
   for(const r of v){if(!String(r.produto).trim()){toast('Há um produto por preencher na venda');$('#cb-vi'+r.n)?.focus();return null}}
   o.pedido=o.pedido||uid();
-  return v.map(r=>{const p=K().pByName(r.produto);return {id:uid(),pedido:o.pedido,produto:String(r.produto).trim(),cliente:o.cliente||null,vendedor:o.vendedor||null,quantidade:Math.max(1,Number(r.quantidade)||1),pvp:r.pvp===''?(p&&has(p.pvp)?num(p.pvp):null):Number(String(r.pvp).replace(',','.')),producao:o.producao||null,pagamento:o.pagamento||null,data:o.data||null,entrega:o.entrega||null,canal:o.canal||null,filamento:(p&&p.filamento)||null}});
+  return v.map(r=>{const p=K().pByName(r.produto);return {id:uid(),pedido:o.pedido,produto:String(r.produto).trim(),cliente:o.cliente||null,vendedor:o.vendedor||null,quantidade:Math.max(1,Number(r.quantidade)||1),pvp:r.pvp===''?(p&&has(p.pvp)?num(p.pvp):null):Number(String(r.pvp).replace(',','.')),producao:o.producao||null,pagamento:o.pagamento||null,modoPag:o.modoPag||null,data:o.data||null,entrega:o.entrega||null,canal:o.canal||null,filamento:(p&&p.filamento)||null}});
 };
 /* descrições em falta no portefólio */
 Object.assign(ACT,{
@@ -4953,6 +5051,50 @@ document.addEventListener('keydown',e=>{
   if(!$('#modal').hidden||e.defaultPrevented)return;const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){if(window.AUTH&&AUTH.gate&&!$('#auth').hidden)return;e.preventDefault();gsOpen()}
 });
+
+/* ---------- registo de quem cria e altera vendas e orçamentos (2026-12-15) ---------- */
+const AUD_COLS=new Set(['vendas','orcamentos']);
+const AUD_SKIP=new Set(['id','hist','criadoPor','criadoEm','custoUnit','custoUn','margemPct','updatedAt']);
+const AUD_L={vendas:Object.fromEntries((SCHEMA.vendas.fields||[]).map(f=>[f.k,f.l])),
+  orcamentos:{estado:'Estado',total:'Total',data:'Data','entrada.cliente':'Cliente','entrada.nome':'Produto','entrada.produto':'Produto','entrada.qty':'Quantidade','entrada.h':'Tempo (h)','entrada.min':'Tempo (min)','entrada.manual':'Preço manual','entrada.desc':'Desconto (%)','entrada.mark':'Margem (%)','entrada.mult':'Multiplicador','entrada.mode':'Forma de preço','entrada.iva':'IVA (%)','entrada.ivaOn':'Com IVA','entrada.dest':'Destino do envio','entrada.envio':'Envio','entrada.mats':'Material','entrada.extras':'Extras','entrada.embal':'Embalagem','entrada.img':'Imagem'}};
+AUD_L.vendas.anexos='Anexos';AUD_L.vendas.pedido='Venda agrupada';
+const audWho=()=>{const m=window.AUTH&&AUTH.st&&AUTH.st.me;return m?(m.nome||m.user||m.id||'Utilizador'):'Sem sessão iniciada'};
+const audNow=()=>new Date().toISOString();
+const audFmt=v=>v==null||v===''?'—':typeof v==='boolean'?(v?'Sim':'Não'):typeof v==='object'?'(alterado)':String(v);
+function audDiff(col,a,b){
+  const out=[],L=AUD_L[col]||{};
+  const cmp=(k,x,y)=>{if(AUD_SKIP.has(k))return;const sx=JSON.stringify(x??null),sy=JSON.stringify(y??null);if(sx===sy)return;
+    if(col==='orcamentos'&&k==='entrada'&&x&&y&&typeof x==='object'&&typeof y==='object'){for(const kk of new Set([...Object.keys(x),...Object.keys(y)]))cmp('entrada.'+kk,x[kk],y[kk]);return}
+    if(col==='orcamentos'&&k.startsWith('entrada.')&&!L[k]){if(!out.some(o=>o.c==='Outros parâmetros'))out.push({c:'Outros parâmetros',de:'',para:'(alterados)'});return}
+    out.push({c:L[k]||k,de:audFmt(x),para:audFmt(y)})};
+  for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})]))cmp(k,(a||{})[k],(b||{})[k]);
+  return out;
+}
+{const _sva=save;
+save=async function(col,obj){
+  if(AUD_COLS.has(col)&&obj&&obj.id){
+    const prev=S[col].find(x=>x.id===obj.id),who=audWho(),now=audNow();
+    if(!prev){obj={...obj,criadoPor:obj.criadoPor||who,criadoEm:obj.criadoEm||now,hist:[{em:now,por:who,acao:'Criou'}]}}
+    else{
+      const ch=audDiff(col,prev,obj);
+      const base={...obj,criadoPor:obj.criadoPor??prev.criadoPor??null,criadoEm:obj.criadoEm??prev.criadoEm??null};
+      const h=Array.isArray(obj.hist)?obj.hist:(prev.hist||[]);
+      obj=ch.length?{...base,hist:[...h,{em:now,por:who,acao:'Alterou',alt:ch}].slice(-60)}:{...base,hist:h.length?h:undefined};
+      if(obj.hist===undefined)delete obj.hist;
+    }
+  }
+  return _sva.apply(this,[col,obj,...[].slice.call(arguments,2)]);
+};}
+const audDate=iso=>{if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+function audHtml(recs,nome){
+  recs=(recs||[]).filter(Boolean);if(!recs.length)return '';
+  const cr=recs.map(r=>r.criadoPor?{por:r.criadoPor,em:r.criadoEm}:null).filter(Boolean).sort((a,b)=>String(a.em).localeCompare(String(b.em)))[0];
+  const ev=[];recs.forEach(r=>(r.hist||[]).forEach(h=>{if(h.acao!=='Criou')ev.push({...h,prod:recs.length>1?(r.produto||''):''})}));
+  ev.sort((a,b)=>String(b.em).localeCompare(String(a.em)));
+  const head=cr?`Criad${nome==='venda'?'a':'o'} por <b>${esc(cr.por)}</b> em ${esc(audDate(cr.em))}`:`Sem registo de quem criou (anterior a 15/12/2026)`;
+  const n=ev.length;
+  return `<details class="aud"><summary>${head}${n?` · ${n} ${n===1?'alteração':'alterações'}`:''}</summary>${n?`<ol>${ev.map(h=>`<li><span class="aud-w"><b>${esc(h.por)}</b> · ${esc(audDate(h.em))}${h.prod?` · ${esc(h.prod)}`:''}</span>${(h.alt||[]).map(a=>`<span class="aud-c">${esc(a.c)}: ${a.de?`<s>${esc(a.de)}</s> → `:''}${esc(a.para)}</span>`).join('')}</li>`).join('')}</ol>`:'<p class="aud-e">Ainda sem alterações.</p>'}</details>`;
+}
 
 /* ---------- arranque ---------- */
 async function init(){
